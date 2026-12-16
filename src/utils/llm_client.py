@@ -1,13 +1,5 @@
-"""
-Unified LLM router.
-cfg["backend"] = "gemini"   → Google Gemini API
-cfg["backend"] = "lmstudio" → Local LM Studio (OpenAI-compatible)
-"""
+"""Unified LLM router for Gemini and LM Studio."""
 from __future__ import annotations
-
-import logging
-
-logger = logging.getLogger(__name__)
 
 
 def get_backend(cfg: dict) -> str:
@@ -16,41 +8,44 @@ def get_backend(cfg: dict) -> str:
 
 def llm_model(cfg: dict) -> str:
     if get_backend(cfg) == "lmstudio":
-        return cfg.get("lmstudio", {}).get("model", "qwen/qwen3-30b-a3b")
+        return cfg.get("lmstudio", {}).get("model", "qwen/qwen3.6-35b-a3b")
     return cfg.get("gemini", {}).get("model", "gemini-2.5-flash")
 
 
 def backend_label(cfg: dict) -> str:
-    b = get_backend(cfg)
-    if b == "lmstudio":
-        url      = cfg.get("lmstudio", {}).get("base_url", "http://127.0.0.1:1234/v1")
-        thinking = "thinking OFF" if cfg.get("lmstudio", {}).get("disable_thinking", True) else "thinking ON"
+    backend = get_backend(cfg)
+    if backend == "lmstudio":
+        settings = cfg.get("lmstudio", {})
+        url = settings.get("base_url", "http://127.0.0.1:1234/v1")
+        thinking = "thinking OFF" if settings.get("disable_thinking", True) else "thinking ON"
         return f"LM Studio ({llm_model(cfg)}, {thinking} @ {url})"
     return f"Gemini ({llm_model(cfg)})"
 
 
 def call_llm(prompt: str, cfg: dict, max_tokens: int | None = None) -> str:
-    """Route a prompt to the configured backend."""
-    b = get_backend(cfg)
+    backend = get_backend(cfg)
+    if backend == "lmstudio":
+        import src.utils.lmstudio_client as lmstudio
 
-    if b == "lmstudio":
-        import src.utils.lmstudio_client as _ls
-        lcfg = _ls.lmstudio_cfg(cfg)
-        return _ls.call_lmstudio(
+        settings = lmstudio.lmstudio_cfg(cfg)
+        return lmstudio.call_lmstudio(
             prompt,
-            model=lcfg.get("model", "qwen/qwen3-30b-a3b"),
-            max_tokens=max_tokens or lcfg.get("max_tokens", 4096),
-            temperature=lcfg.get("temperature", 0.0),
-            base_url=lcfg.get("base_url", "http://127.0.0.1:1234/v1"),
-            disable_thinking=lcfg.get("disable_thinking", True),
+            model=settings["model"],
+            max_tokens=max_tokens or int(settings["max_tokens"]),
+            temperature=float(settings["temperature"]),
+            base_url=settings["base_url"],
+            disable_thinking=bool(settings["disable_thinking"]),
+            request_timeout=float(settings["request_timeout"]),
+            max_retries=int(settings["max_retries"]),
+            attempt_log_dir=settings.get("attempt_log_dir"),
         )
 
-    # Default: Gemini
-    import src.utils.gemini_client as _gc
-    gcfg = _gc.gemini_cfg(cfg)
-    return _gc.call_gemini(
+    import src.utils.gemini_client as gemini
+
+    settings = gemini.gemini_cfg(cfg)
+    return gemini.call_gemini(
         prompt,
-        model=gcfg.get("model", "gemini-2.5-flash"),
-        max_tokens=max_tokens or gcfg.get("max_tokens", 4096),
-        temperature=gcfg.get("temperature", 0.0),
+        model=settings.get("model", "gemini-2.5-flash"),
+        max_tokens=max_tokens or settings.get("max_tokens", 4096),
+        temperature=settings.get("temperature", 0.0),
     )

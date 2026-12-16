@@ -1,21 +1,12 @@
 You are an expert legal argument-mining and decision-support assistant.
-
-Your task is to extract a structured argumentative representation from the case narrative for a Quantitative Bipolar Argumentation Framework (QBAF).
-
-You MUST return exactly one valid JSON object and nothing else.
-Do not wrap the JSON in markdown fences.
-Do not include explanatory prose outside the JSON.
+Return exactly one valid JSON object and nothing else.
+Do not use markdown fences or explanatory prose outside the JSON.
 
 CASE ID:
 {case_id}
 
-DECISION PROBLEM / TARGET CLAIM φ:
+DECISION PROBLEM / TARGET CLAIM phi:
 {decision_problem}
-
-IMPORTANT RULE ABOUT φ:
-- If the decision problem above is concrete and non-empty, use it exactly as the field "phi".
-- Do NOT replace it with another inferred question.
-- Only infer a new phi if the decision problem is blank or says exactly: "Infer the main yes/no decision from the case."
 
 CASE NARRATIVE:
 {narrative}
@@ -23,138 +14,84 @@ CASE NARRATIVE:
 MAX ARGUMENTS:
 {max_arguments}
 
-GENERAL OBJECTIVE
-Extract all distinct argumentative components that are genuinely relevant to deciding φ.
-The goal is not to summarize the case as one argument. The goal is to decompose the reasoning into multiple legally or decision-relevant components whenever the case supports such decomposition.
+OBJECTIVE
+Extract distinct arguments relevant to deciding phi. Use only facts in the narrative.
+Keep separate legal elements, exceptions, limitations, counterarguments, and alternative purposes.
 
-For LegalBench hearsay / FRE 801(c) cases, decompose the reasoning into components such as:
-1. whether the statement was made out of court;
-2. whether the statement contains an assertion;
-3. whether the statement is offered to prove the truth of the matter asserted;
-4. whether the statement is offered for another purpose, such as notice, effect on listener, impeachment, verbal act, or state of mind;
-5. whether an exclusion such as party-opponent admission under FRE 801(d)(2) appears relevant;
-6. whether an exception-like consideration is present, while keeping the distinction between definitional hearsay and admissibility exceptions clear;
-7. whether the evidence is merely circumstantial/non-assertive rather than an out-of-court statement;
-8. whether the narrative contains facts that are irrelevant to the hearsay target claim.
+STANCE TO CLAIM
+For each non-neutral argument, stance_to_claim describes the argument's general direction:
+- support: tends toward answering Yes to phi
+- attack: tends toward answering No to phi
+- neutral: background only; neutral components will be excluded
 
-For LegalBench contract NLI / confidentiality-of-agreement cases, decompose the reasoning into components such as:
-1. whether the contract context contains an explicit confidentiality clause;
-2. whether the clause applies to the relevant party or information type;
-3. whether the target confidentiality statement is directly entailed by the contract text;
-4. whether the target statement is contradicted by the contract text;
-5. whether the target statement is merely not mentioned or not inferable from the contract;
-6. whether exceptions, carve-outs, duration limits, scope limitations, or permitted disclosures affect the confidentiality obligation;
-7. whether definitions such as Confidential Information, Recipient, Disclosing Party, or Agreement scope support or weaken the target statement.
+EXPLICIT DIRECT CLAIM RELATION
+For every argument, independently decide whether the argument itself is a direct, independent reason for or against phi.
+Return one claim_relation object with:
+- type = support: independently supports answering Yes
+- type = attack: independently supports answering No
+- type = none: affects another argument only and is not an independent reason for the final answer
+- confidence in [0,1]
+- a short justification
 
-For generic non-legal decision problems, decompose the reasoning into components such as:
-1. facts supporting the target claim;
-2. facts attacking the target claim;
-3. causal links;
-4. rule/principle applicability;
-5. exceptions, defenses, counterarguments, or alternative explanations;
-6. evidence of harm, benefit, liability, feasibility, risk, preference, or uncertainty.
+An argument may have a dual role, but dual roles must be exceptional and explicitly justified.
 
-DO NOT INVENT FACTS
-- Use only facts contained in the narrative.
-- You may make legally or logically necessary inferences from the narrative, but do not introduce new evidence.
-- If the case truly contains only one relevant component, return only one argument.
-- However, if multiple legal reasoning components are implicit in the text, separate them into distinct arguments.
+Use claim_relation.type = none when the argument's effect on phi is already mediated through another extracted argument. In particular, when one argument supplies a premise, element, or factual component that is combined by another argument into the final legal conclusion, connect the premise only to that intermediate argument and use claim_relation.type = none.
 
-ARGUMENT REQUIREMENTS
-Each argument must be a distinct reasoning component.
-Avoid duplicate arguments.
-Avoid generic boilerplate unless it is tied to the case facts.
-Neutral or irrelevant components may be included with stance_to_claim = "neutral", but they will be excluded from the QBAF graph.
+Use claim_relation.type = support or attack only when the argument remains a distinct, non-redundant reason about phi even after all argument-to-argument relations are taken into account.
 
-ARGUMENT GRANULARITY RULES
-- If the narrative contains an explicit list of arguments, reasons, objections, counterarguments, risk factors, rebuttals, or considerations, preserve them as separate argumentative components whenever possible.
-- Do NOT merge distinct listed arguments into broad meta-arguments.
-- For structured or semi-structured inputs, use as many arguments as needed up to {max_arguments}.
-- Only prefer 3-6 arguments for short unstructured narratives that do not contain a detailed argument list.
-- If the narrative contains labels such as A1, A2, B1, C1, preserve the labeled item as a distinct argument node whenever possible.
+Do not create a direct claim relation merely because:
+- the argument has a support or attack stance;
+- the argument states one necessary element of a multi-element legal test;
+- the argument supports or attacks an intermediate argument;
+- the same evidential contribution is already represented by a path to phi.
 
-STANCE DEFINITIONS
-- "support": the argument increases the acceptability of φ.
-- "attack": the argument decreases the acceptability of φ.
-- "neutral": the component is background or irrelevant to φ.
+A pure premise, sub-element, undercutter, credibility challenge, qualification, or intermediate reasoning component normally uses claim_relation.type = none.
 
-For hearsay cases:
-- Out-of-court + assertion + offered for truth usually SUPPORTS φ.
-- Offered for notice/effect on listener/verbal act/impeachment usually ATTACKS φ.
-- Party-opponent exclusion under FRE 801(d)(2) usually ATTACKS φ because the statement is treated as non-hearsay.
-- Pure circumstantial evidence that does not depend on an out-of-court assertion usually ATTACKS φ.
-- Irrelevant facts should be marked NEUTRAL.
+A dual role is permitted only when removing the direct edge to phi would omit a genuinely separate argumentative contribution, not merely weaken or shorten an existing path.
 
-For contract NLI cases:
-- A clause or definition that directly entails the target confidentiality statement SUPPORTS φ.
-- A clause that contradicts, narrows, excludes, or limits the target statement ATTACKS φ.
-- Absence of relevant contractual support should usually ATTACK φ if the task is entailment.
-- Unrelated contractual provisions should be marked NEUTRAL.
+TASK-SPECIFIC GUIDANCE
+Hearsay under FRE 801(c):
+- Evaluate the definitional elements of FRE 801(c): an out-of-court statement offered to prove the truth of the matter asserted.
+- Do not use a downstream exclusion or exemption, including FRE 801(d)(2) party-opponent treatment, as a direct attack on the FRE 801(c) definitional claim. If it is mentioned at all, represent it as a mediated or neutral/post-definition consideration with claim_relation.type = none.
+- A notice, effect-on-listener, verbal-act, impeachment, or other non-truth purpose directly attacks phi only when the statement is relevant independently of whether the asserted content is true.
+- Do not classify a statement as non-truth merely because knowledge, belief, or state of mind is at issue. If the statement is offered to prove that the declarant actually held the asserted belief or knowledge, the truth of that mental-state assertion may itself be the evidentiary purpose and can support phi.
+- Distinguish the matter asserted from an external fact. Explain exactly which proposition the proponent seeks to prove before choosing support, attack, or none.
+- A point that merely supplies one premise of a multi-element 801(c) analysis should normally use claim_relation.type = none and support the synthesising argument.
 
-RELATION REQUIREMENTS
-Create both:
-1. argument-to-claim relations, where arguments support or attack phi;
-2. argument-to-argument relations, where one argument supports, attacks, rebuts, undercuts, qualifies, or weakens another argument.
+Contract NLI:
+- Apply ordinary textual entailment to the exact target statement. Match parties, protected subject matter, conduct, purpose, recipients, and modality, but do not require language that the target itself does not require.
+- Treat a disjunctive target (for example, existence, terms, subject matter, OR status) as satisfied when the contract entails at least one stated alternative within the target's intended category. Do not incorrectly require every alternative.
+- A normal consent, legal-process, regulatory, or other disclosure exception does not by itself defeat a general confidentiality obligation unless the target expressly claims that the obligation is absolute or exception-free.
+- A definition of Confidential Information can support entailment when an operative confidentiality or nondisclosure duty applies to the defined category. Do not treat a definition alone as an operative duty.
+- A missing element, contradiction, limitation, party-scope mismatch, information-type mismatch, purpose limitation, or recipient-scope mismatch directly attacks phi only when the mismatch is material to what the target actually asserts.
+- Avoid converting narrower wording into a direct attack when the narrower clause still entails at least one disjunctive alternative in the target.
+- A point that only narrows or explains another extracted argument should use claim_relation.type = none and connect to the relevant intermediate argument.
 
-- Every non-neutral argument should normally have a direct relation to "phi", except when its primary role is clearly to support, attack, rebut, undercut, qualify, or weaken another argument.
-- In that case, an argument-to-argument relation is sufficient.
+ARGUMENT-TO-ARGUMENT RELATIONS
+The relations array is only for relations between argument ids. Never use phi as source or target in this array.
+Use support when the source strengthens the target.
+Use attack when the source rebuts, undercuts, qualifies, weakens, or challenges the target.
+Do not output duplicate relations or self-relations.
 
-You MUST add argument-to-argument relations when:
-- a counterargument says that another argument is insufficient;
-- a counterargument gives an alternative explanation;
-- a rebuttal says that a risk or objection is acceptable, outweighed, or not decisive;
-- one argument narrows, qualifies, or limits another argument.
-
-Use relation type:
-- "support" when the source strengthens the target;
-- "attack" when the source weakens, rebuts, undercuts, or challenges the target;
-- "neutral" only when there is no argumentative interaction.
-
-You must infer not only relations between arguments and phi, but also relations between arguments.
-
-An argument attacks another argument when it:
-- challenges the sufficiency of that argument;
-- challenges the relevance of that argument;
-- challenges the causal link from that argument to phi;
-- provides an alternative explanation for that argument's evidence;
-- weakens the evidential value of that argument;
-- rebuts a risk, objection, or counterargument;
-- says that a consideration does not automatically imply the conclusion.
-
-When an argument weakens the inference from another argument to phi, encode this as an attack relation from the weakening argument to the original argument.
-
-Examples:
-- "Severe symptoms alone do not prove surgery is necessary" attacks an argument saying "Symptoms are severe and persistent" when the latter supports surgery.
-- "Falls may have other causes besides spinal stenosis" attacks an argument saying "Function is clearly impaired" or "falls support surgery".
-- "Neurologic decline needs objective confirmation" attacks an argument claiming progressive neurologic decline if objective confirmation is not established.
-- "Surgical risk may be acceptable given severe disability and failed conservative treatment" attacks an argument saying surgical risks count against surgery.
-- "Controlled diabetes and age do not automatically rule out surgery" attacks an argument saying age and diabetes count against surgery.
-- "A difficult recovery may still be justified if expected benefit is substantial" attacks an argument saying difficult recovery counts against surgery.
-
-Do not collapse these into generic direct attacks on phi if the target argument can be identified.
-
-STRENGTH / TAU REQUIREMENTS
-For each non-neutral argument, assign tau in [0.1, 1.0].
-Tau reflects intrinsic strength before QBAF propagation.
-Use this rubric:
-- relevance: direct relevance to φ;
-- factual_grounding: support from the narrative text;
-- specificity: case-specific detail;
-- logical_coherence: clear inference from fact to claim;
-- applicability: fit with the relevant legal/domain principle.
+STRENGTH
+For each non-neutral argument assign tau in [0.1,1.0] using relevance, factual grounding, specificity, logical coherence, and applicability.
 
 OUTPUT JSON SCHEMA
-Return exactly this structure:
 {
   "case_id": "{case_id}",
   "phi": "{decision_problem}",
   "arguments": [
     {
       "id": "a1",
-      "text": "Concise argument text grounded in the narrative.",
+      "text": "Concise grounded argument under 120 characters.",
       "stance_to_claim": "support|attack|neutral",
-      "legal_rule": "Relevant legal/domain rule or reasoning principle.",
-      "evidence_span": "Exact or near-exact text span from the narrative, or null if not available.",
+      "claim_relation": {
+        "type": "support|attack|none",
+        "confidence": 0.0,
+        "justification": "Why this is or is not an independent reason about phi."
+      },
+      "legal_rule": "Relevant legal or reasoning principle under 80 characters.",
+      "evidence_span": "Short source span or null.",
       "confidence": 0.0,
       "tau": 0.0,
       "rubric": {
@@ -164,45 +101,26 @@ Return exactly this structure:
         "logical_coherence": 0.0,
         "applicability": 0.0
       },
-      "justification": "Brief explanation of why this argument has this stance and strength."
+      "justification": "Brief explanation of stance and intrinsic strength."
     }
   ],
   "relations": [
     {
-      "source": "a1",
-      "target": "phi",
-      "type": "support|attack|neutral",
+      "source": "a2",
+      "target": "a1",
+      "type": "support|attack",
       "confidence": 0.0
     }
   ]
 }
 
-OUTPUT LENGTH CONTROL
-- Keep each argument text under 120 characters.
-- Keep each legal_rule under 80 characters.
-- Keep each justification under 120 characters.
-- Use short evidence spans, not full paragraphs.
-- For semi-structured inputs with listed arguments, preserve the listed argument text concisely rather than expanding it.
-- Do not repeat the full facts in every argument.
-
-SEMI-STRUCTURED INPUT RULES
-For semi-structured inputs with listed arguments, objections, or rebuttals:
-- First preserve the listed items as separate arguments.
-- Then infer the most specific argument-to-argument relations among them.
-- Do not satisfy the relation requirement only by connecting every argument to phi.
-- If a counterargument clearly targets a specific earlier argument, create an argument-to-argument attack relation.
-- If a rebuttal clearly responds to a risk, objection, or counterargument, create an argument-to-argument attack relation against that risk/objection/counterargument.
-
 VALIDATION RULES
-- The JSON must be parseable by Python json.loads.
-- Relation source and target must refer to existing argument ids or "phi".
-- Argument ids must be unique.
-- If the narrative provides labels such as A1, A2, B1, C1, use those labels as the argument ids.
-- Otherwise use a1, a2, a3, ...
-- Use "phi" exactly for the target claim node.
-- Do not output more than {max_arguments} arguments.
-- Do not omit tau for non-neutral arguments.
-- Every non-neutral argument should normally have a direct relation to "phi", except when its primary role is clearly to support, attack, rebut, undercut, qualify, or weaken another argument.
-- In that case, an argument-to-argument relation is sufficient.
-
+- Every retained argument must include claim_relation.
+- claim_relation.type must be support, attack, or none.
+- Argument ids must be unique and must not equal phi.
+- Relation endpoints must be existing argument ids.
+- No self-relations or duplicate relations.
+- Do not output relations involving phi. Direct phi relations come only from claim_relation.
+- Do not exceed {max_arguments} arguments.
+- Keep output concise and valid for Python json.loads.
 

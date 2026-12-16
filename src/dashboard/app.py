@@ -4,6 +4,8 @@ Run:  streamlit run src/dashboard/app.py
 """
 from __future__ import annotations
 
+from copy import deepcopy
+import json
 import logging
 import sys
 from pathlib import Path
@@ -43,7 +45,7 @@ def _base_cfg():
 def _render_graph(graph) -> str:
     try:
         from pyvis.network import Network  # type: ignore
-        net = Network(height="420px", width="100%", directed=True,
+        net = Network(cdn_resources="in_line", height="420px", width="100%", directed=True,
                       bgcolor="#0e1117", font_color="#ffffff")
         for nid, node in graph.nodes.items():
             color = "#FFD700" if node.is_claim else (
@@ -59,18 +61,26 @@ def _render_graph(graph) -> str:
                          title=e.type.value, arrows="to", width=2)
         return net.generate_html()
     except ImportError:
-        lines = ["**Graph (install pyvis for visual rendering):**"]
-        for e in graph.edges:
-            lines.append(f"  {e.source} "
-                         f"{'→(+)' if e.type.value=='support' else '→(-)'} {e.target}")
-        return "\n".join(lines)
+        lines = ['digraph G {', 'rankdir=LR;', 'node [shape=box, style=rounded];']
+        for key, node in graph.nodes.items():
+            label = f"{key}  τ={node.tau:.2f}  σ={node.sigma:.4f}"
+            lines.append(f'{json.dumps(key)} [label={json.dumps(label, ensure_ascii=False)}];')
+        for edge in graph.edges:
+            color = "#12845e" if edge.type.value == "support" else "#bf3444"
+            lines.append(
+                f'{json.dumps(edge.source)} -> {json.dumps(edge.target)} '
+                f'[label="{edge.type.value}", color="{color}"];'
+            )
+        return "\n".join(lines + ["}"])
 
 
-def _show_graph(html: str) -> None:
-    if html.strip().startswith("<"):
-        st.components.v1.html(html, height=450)
+def _show_graph(content: str) -> None:
+    if content.startswith("digraph"):
+        st.graphviz_chart(content)
+    elif hasattr(st, "iframe"):
+        st.iframe(content, height=450)
     else:
-        st.markdown(html)
+        st.components.v1.html(content, height=450)
 
 
 def _decision_badge(val: str, sigma: float, claim_text: str = "") -> None:
@@ -141,11 +151,11 @@ def main():
     import src.utils.llm_client as _llm_mod
 
     if "cfg" not in st.session_state:
-        st.session_state["cfg"] = dict(_base_cfg())
+        st.session_state["cfg"] = deepcopy(_base_cfg())
     cfg = st.session_state["cfg"]
 
     st.title("⚖️ ADSS — Argumentative Decision Support System")
-    st.caption("Neuro-Symbolic HITL · Generic Decision Problems · 1 LLM call per case")
+    st.caption("Inspect arguments, revise graph relations, and recompute the decision with ISBP.")
 
     # ── Sidebar ───────────────────────────────────────────────────────────────
     with st.sidebar:
@@ -209,11 +219,6 @@ def main():
                 index=0 if lscfg.get("disable_thinking", True) else 1,
             )
             lscfg["disable_thinking"] = thinking_choice.startswith("Off")
-            if not lscfg["disable_thinking"]:
-                st.warning(
-                    "⚠️ Thinking ON: Qwen3 may contradict its own reasoning in JSON. "
-                    "Thinking OFF recommended. Use context ≥ 8192 if ON."
-                )
             st.caption("No API key needed for local models.")
 
             st.divider()
@@ -248,34 +253,43 @@ def main():
 
         st.divider()
         st.subheader("🧮 Solver")
-        solver    = st.selectbox("Semantics", ["df_quad", "qe_semantics"])
-        threshold = st.slider("Decision threshold σ(φ)", 0.0, 1.0, 0.5, 0.01)
-        ub_lo     = st.slider("Uncertainty band low",  0.0, 0.5, 0.45, 0.01)
-        ub_hi     = st.slider("Uncertainty band high", 0.5, 1.0, 0.55, 0.01)
-        max_args  = st.slider("Max arguments", 2, 10,
-                              cfg.get("mining", {}).get("max_arguments", 6))
-        cfg.setdefault("qbaf", {}).update({
-            "solver": solver, "decision_threshold": threshold,
-            "uncertainty_band": [ub_lo, ub_hi],
-        })
-        cfg.setdefault("mining", {})["max_arguments"] = max_args
-        from src.qbaf.solver import get_solver
+        st.write("Intrinsic-Strength Bipolar Propagation (ISBP)")
+        qbaf = cfg.setdefault("qbaf", {})
+        qbaf.update(solver="isbp", graph_policy="explicit_target")
+        threshold = st.slider("Decision threshold", 0.0, 1.0, float(qbaf.get("decision_threshold", 0.5)), 0.01)
+        ub_lo, ub_hi = st.slider("Uncertainty band", 0.0, 1.0, tuple(qbaf.get("uncertainty_band", [0.45, 0.55])), 0.01)
+        qbaf.update(decision_threshold=threshold, uncertainty_band=[ub_lo, ub_hi])
+        mining = cfg.setdefault("mining", {})
+        limit = int(mining.get("max_arguments", 20))
+        mining["max_arguments"] = st.number_input("Max arguments", min_value=1, value=limit)
         st.caption(f"Backend: **{_llm_mod.backend_label(cfg)}**")
 
     # ── Input — narrative FIRST, then phi ─────────────────────────────────────
     st.header("1 · Case Input")
 
-    narrative = st.text_area(
-        "Case narrative:",
-        value=(
-            "At trial for fraud, Officer Reyes testified that the victim told him "
-            "over the phone: 'I transferred the money as instructed by my advisor.' "
-            "The statement is offered to prove the advisor gave the instruction."
-        ),
-        height=160,
-        key="narrative_input",
+    from src.dashboard.walkthrough import lumbar_walkthrough, replay_qwen
+    load_run = st.button("Replay Qwen extraction (6 arguments)")
+    load_fixed = st.button("Load lumbar walkthrough", help="Original fixed example with 16 arguments")
+    if load_run or load_fixed:
+        worked = replay_qwen() if load_run else lumbar_walkthrough()
+        st.session_state["qwen_replay"] = load_run
+        st.session_state.update(pred=worked, last_phi=worked.phi_text,
+                                narrative_input=worked.input_text, phi_input=worked.phi_text,
+                                case_input=worked.case_id, preset_sel="Auto / Custom",
+                                last_preset="Auto / Custom")
+        run_cfg = deepcopy(cfg)
+        run_cfg["qbaf"].update(decision_threshold=0.5, uncertainty_band=[0.45, 0.55])
+        st.session_state["result_cfg"] = run_cfg
+
+    st.session_state.setdefault(
+        "narrative_input",
+        "At trial for fraud, Officer Reyes testified that the victim told him "
+        "over the phone: 'I transferred the money as instructed by my advisor.' "
+        "The statement is offered to prove the advisor gave the instruction.",
     )
-    case_id = st.text_input("Case ID", value="case_001")
+    st.session_state.setdefault("case_input", "case_001")
+    narrative = st.text_area("Case narrative:", height=160, key="narrative_input")
+    case_id = st.text_input("Case ID", key="case_input")
 
     st.divider()
     st.markdown("**Decision problem (φ) — what yes/no question should the system answer?**")
@@ -353,6 +367,7 @@ def main():
         st.session_state["pred"] = None
 
     if run and can_run:
+        st.session_state["qwen_replay"] = False
         from src.data.models import HearsayExample
         from src.pipeline.orchestrator import ADSSPipeline
 
@@ -363,10 +378,11 @@ def main():
             case_id=case_id,
             text=narrative,
             split="demo",
-            decision_problem=decision_problem.strip(),
+            decision_question=decision_problem.strip(),
         )
         pipeline = ADSSPipeline(cfg)
-        pipeline.solver = get_solver(cfg)
+        st.session_state["pred"] = None
+        st.session_state["result_cfg"] = deepcopy(cfg)
         with st.spinner(f"Running via **{_llm_mod.backend_label(cfg)}**…"):
             try:
                 st.session_state["pred"] = pipeline.run_case(ex, save_artifacts=False)
@@ -391,6 +407,17 @@ def main():
     if pred is None:
         return
 
+    result_cfg = st.session_state["result_cfg"]
+    qbaf = result_cfg["qbaf"]
+    threshold = qbaf["decision_threshold"]
+    ub_lo, ub_hi = qbaf["uncertainty_band"]
+    if st.session_state.get("qwen_replay"):
+        st.caption("Saved Qwen extraction · ISBP recomputed locally · review band [0.45, 0.55]")
+    if pred.extraction.extraction_model == "Author-specified worked example":
+        st.caption("Worked example with author-specified inputs. Graph and scores recomputed locally.")
+    if pred.operational_failure:
+        st.error(f"Analysis failed ({pred.failure_type.value}): {pred.failure_message or 'No valid score.'}")
+        return
     # Use stored phi (from when analysis was run) — not current input state
     stored_phi = st.session_state.get("last_phi", decision_problem)
     # Use stored phi when claim text is empty or a generic default
@@ -405,20 +432,21 @@ def main():
     with st.expander("ℹ️ About this analysis", expanded=False):
         st.markdown(
             f"**Decision problem (φ):**\n> *{claim_text}*\n\n"
-            "**How it works:** arguments extracted from the narrative are classified "
-            "as *supporting* or *attacking* φ, scored τ ∈ [0.1,1], propagated through "
+             "**How it works:** each direct link to φ requires an explicit claim relation. "
+            "ISBP propagates the intrinsic strengths through "
             "a QBAF graph, and the final dialectical strength σ(φ) determines:\n"
-            f"- **Yes** → σ(φ) ≥ {threshold:.2f}\n"
-            f"- **No** → σ(φ) < {threshold:.2f}\n"
+            f"- **Forced Yes** → σ(φ) ≥ {threshold:.2f}\n"
+            f"- **Forced No** → σ(φ) < {threshold:.2f}\n"
             f"- **UNCERTAIN** → σ(φ) ∈ [{ub_lo:.2f}, {ub_hi:.2f}]\n\n"
-            "*Neutral arguments (irrelevant to φ) are excluded from the graph.*"
+            "An argument can affect φ indirectly through another argument."
         )
 
     # ── Decision ──────────────────────────────────────────────────────────────
     st.header("2 · Decision")
     d_col, w_col = st.columns([1, 2])
     with d_col:
-        _decision_badge(pred.decision.value, pred.sigma_phi, claim_text)
+        st.caption(f"Forced binary prediction: {pred.forced_binary_prediction.value}")
+        _decision_badge(pred.policy_output.value, pred.sigma_phi, claim_text)
     with w_col:
         if pred.uncertainty.is_uncertain:
             st.warning(
@@ -429,7 +457,7 @@ def main():
             st.info(f"Pre-HITL decision: **{pred.pre_hitl_decision.value}**")
 
     # ── Arguments ─────────────────────────────────────────────────────────────
-    st.header("3 · Extracted Arguments")
+    st.header("3 · Arguments")
     n_raw  = pred.extraction.n_raw_arguments
     n_kept = len(pred.extraction.arguments)
     n_neut = max(0, n_raw - n_kept)
@@ -456,18 +484,21 @@ def main():
             st.text_area("Raw output:", value=raw[:3000] if raw else "(empty)", height=200)
     else:
         sigma_map = pred.solver_output.sigma_all if pred.solver_output else {}
-        tau_map   = {s.argument_id: s.tau for s in pred.strengths}
+        tau_map = {nid: node.tau for nid, node in pred.solver_output.graph.nodes.items()}
         st.dataframe([{
             "ID": a.id, "Stance": a.stance_to_claim.value,
+            "Direct claim relation": a.claim_relation.type.value if a.claim_relation else "Unspecified",
             "τ": round(tau_map.get(a.id, a.confidence), 3),
             "σ": round(sigma_map.get(a.id, 0.0), 3),
             "Rule": a.legal_rule,
             "Text": (a.text[:90] + "…") if len(a.text) > 90 else a.text,
-        } for a in pred.extraction.arguments], use_container_width=True)
+        } for a in pred.extraction.arguments], width="stretch")
 
     # ── Graph ─────────────────────────────────────────────────────────────────
     st.header("4 · QBAF Graph")
     if pred.solver_output:
+        output = pred.solver_output
+        st.caption(f"ISBP · {output.solver_status.value} · {output.node_count} nodes · {output.edge_count} edges")
         _show_graph(_render_graph(pred.solver_output.graph))
 
     # ── HITL ──────────────────────────────────────────────────────────────────
@@ -477,8 +508,7 @@ def main():
         return
 
     from src.pipeline.orchestrator import ADSSPipeline as _P
-    pipeline_hitl        = _P(cfg)
-    pipeline_hitl.solver = get_solver(cfg)
+    pipeline_hitl = _P(result_cfg)
     graph   = pred.solver_output.graph
     non_phi = [nid for nid in graph.nodes if nid != "phi"]
 
@@ -491,7 +521,7 @@ def main():
             sel  = st.selectbox("Argument node", non_phi, key="tau_sel")
             cur  = graph.nodes[sel].tau
             nval = st.slider(f"New τ for **{sel}**",
-                             0.1, 1.0, float(round(cur, 2)), 0.05, key="tau_sl")
+                             0.1, 1.0, float(round(cur, 2)), 0.01, key=f"tau_{pred.case_id}_{sel}_{cur}")
             if st.button("Apply τ change"):
                 from src.data.models import HITLIntervention
                 pred = pipeline_hitl.apply_hitl_intervention(pred, HITLIntervention(
@@ -499,7 +529,7 @@ def main():
                     old_value=cur, new_value=nval,
                 ))
                 st.session_state["pred"] = pred
-                st.success(f"τ({sel})={nval:.2f} → σ(φ)={pred.sigma_phi:.4f} → {pred.decision.value}")
+                st.success(f"Updated strength for {sel}")
                 st.rerun()
 
     with t2:
@@ -518,7 +548,7 @@ def main():
                         old_value=None, new_value=None,
                     ))
                     st.session_state["pred"] = pred
-                    st.success(f"Flipped → {pred.decision.value}")
+                    st.success(f"Flipped → {pred.policy_output.value}")
                     st.rerun()
             with c2:
                 if st.button("🗑️ Delete edge"):
@@ -528,7 +558,7 @@ def main():
                         old_value=None, new_value=None,
                     ))
                     st.session_state["pred"] = pred
-                    st.success(f"Deleted → {pred.decision.value}")
+                    st.success(f"Deleted → {pred.policy_output.value}")
                     st.rerun()
 
     with t3:
@@ -536,7 +566,8 @@ def main():
         new_src  = st.selectbox("Source", all_ids, key="ns")
         new_tgt  = st.selectbox("Target", all_ids, key="nt")
         new_type = st.selectbox("Type", ["support", "attack"], key="ntype")
-        if st.button("➕ Add edge"):
+        duplicate = any(e.source == new_src and e.target == new_tgt and e.type.value == new_type for e in graph.edges)
+        if st.button("➕ Add edge", disabled=new_src == new_tgt or duplicate):
             from src.data.models import HITLIntervention
             pred = pipeline_hitl.apply_hitl_intervention(pred, HITLIntervention(
                 intervention_type="add_edge",
@@ -546,7 +577,7 @@ def main():
                            "type": new_type, "confidence": 1.0},
             ))
             st.session_state["pred"] = pred
-            st.success(f"Added {new_src}→{new_tgt} [{new_type}] → {pred.decision.value}")
+            st.success(f"Added {new_src}→{new_tgt} [{new_type}] → {pred.policy_output.value}")
             st.rerun()
 
     # ── Intervention log ──────────────────────────────────────────────────────
@@ -557,10 +588,10 @@ def main():
             "Target":         i.target_id,
             "Old":            str(i.old_value)[:30],
             "New":            str(i.new_value)[:30],
-            "σ(φ) after":    f"{i.recomputed_sigma_phi:.4f}" if i.recomputed_sigma_phi else "—",
-            "Decision after": i.recomputed_decision.value if i.recomputed_decision else "—",
+            "σ(φ) after":    f"{i.recomputed_sigma_phi:.4f}" if i.recomputed_sigma_phi is not None else "—",
+            "Forced decision after": i.recomputed_decision.value if i.recomputed_decision else "—",
             "Time":           i.timestamp[:19],
-        } for i in pred.hitl_interventions], use_container_width=True)
+        } for i in pred.hitl_interventions], width="stretch")
     else:
         st.info("No interventions yet.")
 

@@ -1,0 +1,6 @@
+task,case_suffix,gold,direct_score,full_score,full_policy
+Hearsay,0008,No,0.5000,0.3815,No
+Hearsay,0009,No,0.6000,0.4876,UNCERTAIN
+Hearsay,0054,Yes,0.6129,0.0585,No
+Hearsay,0072,No,0.5000,0.4057,No
+Contract NLI,0008,Yes,0.5714,0.4480,No

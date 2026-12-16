@@ -21,6 +21,8 @@ from src.data.models import (
     Argument,
     ArgumentStrength,
     ClaimNode,
+    ClaimRelation,
+    ClaimRelationType,
     ExtractionResult,
     Relation,
     RelationType,
@@ -139,6 +141,17 @@ def _normalise_stance(v: str) -> str | None:
         return "attack"
     if any(x in value for x in ("neutral", "irrelevant", "background")):
         return None
+    return None
+
+
+def _normalise_claim_relation_type(v: str) -> str | None:
+    value = (v or "").lower().strip()
+    if value in {"support", "supports", "yes", "for", "pro", "+"}:
+        return "support"
+    if value in {"attack", "attacks", "no", "against", "con", "-"}:
+        return "attack"
+    if value in {"none", "indirect", "no_direct_relation", "no direct relation"}:
+        return "none"
     return None
 
 
@@ -358,6 +371,7 @@ def _parse_combined(
     n_raw_arguments = 0
     neutral_ids: set[str] = set()
 
+    malformed_argument_errors: list[str] = []
     for raw_arg_in in data.get("arguments", []):
         try:
             if not isinstance(raw_arg_in, dict):
@@ -367,6 +381,22 @@ def _parse_combined(
             rubric_data = raw_arg.pop("rubric", None)
             tau_val = raw_arg.pop("tau", None)
             justification = raw_arg.pop("justification", "")
+            claim_relation_data = raw_arg.get("claim_relation")
+            if not isinstance(claim_relation_data, dict):
+                raise ValueError("argument is missing required claim_relation object")
+            claim_relation_type = _normalise_claim_relation_type(
+                str(claim_relation_data.get("type", ""))
+            )
+            if claim_relation_type is None:
+                raise ValueError("claim_relation.type must be support, attack, or none")
+            claim_relation = ClaimRelation(
+                type=ClaimRelationType(claim_relation_type),
+                confidence=float(claim_relation_data.get("confidence", 0.0)),
+                justification=str(claim_relation_data.get("justification", "")).strip(),
+            )
+            if not claim_relation.justification:
+                raise ValueError("claim_relation.justification is required")
+            raw_arg["claim_relation"] = claim_relation
             n_raw_arguments += 1
 
             raw_stance = raw_arg.get("stance_to_claim", "")
@@ -410,8 +440,27 @@ def _parse_combined(
                 model="combined",
             ))
         except Exception as e:
-            logger.debug(f"[{case_id}] Skipping malformed argument: {e}")
+            message = f"argument {n_raw_arguments or '?'}: {e}"
+            malformed_argument_errors.append(message)
+            logger.debug(f"[{case_id}] Invalid explicit-target argument: {message}")
 
+    if malformed_argument_errors:
+        error = (
+            "Explicit-target schema validation failed: "
+            + "; ".join(malformed_argument_errors[:5])
+        )
+        logger.warning(f"[{case_id}] {error}")
+        return (
+            ExtractionResult(
+                case_id=case_id,
+                input_text=input_text,
+                claim=ClaimNode(text=decision_problem),
+                raw_llm_response=raw,
+                parse_error=error,
+                n_raw_arguments=n_raw_arguments,
+            ),
+            [],
+        )
     if neutral_ids:
         logger.info(f"[{case_id}] {len(neutral_ids)}/{n_raw_arguments} argument(s) were neutral and excluded from the graph.")
 
@@ -434,28 +483,13 @@ def _parse_combined(
         except Exception as e:
             logger.debug(f"[{case_id}] Skipping malformed relation: {e}")
 
-    # Add fallback direct-to-phi edges only for arguments that are otherwise
-    # disconnected as sources. This avoids double-counting undercutters and
-    # rebuttals. For example, if the LLM says C1 attacks A8, C1 should not be
-    # automatically added as C1 -> phi attack; its role is already represented
-    # by the argument-to-argument edge.
-    existing = {(r.source, r.target) for r in rels}
-    outgoing_non_phi = {r.source for r in rels if r.target != "phi"}
+    # Explicit-target protocol: the relations array stores only
+    # argument-to-argument relations. Direct claim semantics live exclusively
+    # in each argument's claim_relation and are materialised by the graph builder.
+    rels = [relation for relation in rels if relation.target != "phi"]
     for arg in args:
-        if (arg.id, "phi") in existing:
-            continue
-        if arg.id in outgoing_non_phi:
-            logger.debug(
-                f"[{case_id}] Not auto-adding direct phi edge for {arg.id}: "
-                "argument already has argument-to-argument relation(s)."
-            )
-            continue
-        rels.append(Relation(
-            source=arg.id,
-            target="phi",
-            type=RelationType.SUPPORT if arg.stance_to_claim.value == "support" else RelationType.ATTACK,
-            confidence=arg.confidence,
-        ))
+        if arg.claim_relation is None:
+            raise ValueError(f"Argument {arg.id} lacks explicit claim_relation")
 
     try:
         extraction = ExtractionResult(

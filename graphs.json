@@ -1,0 +1,7691 @@
+[
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0000",
+    "gold": "Yes",
+    "ref": 0.9999100000000001,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.7,
+      "a4": 0.8
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0001",
+    "gold": "Yes",
+    "ref": 0.9998875,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.8,
+      "a4": 0.85
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0002",
+    "gold": "Yes",
+    "ref": 0.62425,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.75,
+      "a3": 0.9
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.8
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0003",
+    "gold": "Yes",
+    "ref": 0.99925,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a4": 0.8
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0004",
+    "gold": "Yes",
+    "ref": 0.9997750000000001,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.95,
+      "a3": 0.8,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0005",
+    "gold": "Yes",
+    "ref": 0.9999549999999999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.8,
+      "a3": 0.85,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0006",
+    "gold": "Yes",
+    "ref": 0.999995,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.9,
+      "a4": 0.9,
+      "a5": 0.9
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0007",
+    "gold": "Yes",
+    "ref": 0.9995,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.9,
+      "a3": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 1.0
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 1.0
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0008",
+    "gold": "Yes",
+    "ref": 0.448,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.7,
+      "a3": 0.6,
+      "a4": 0.6
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "attack",
+        "confidence": 0.7
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.7
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0009",
+    "gold": "Yes",
+    "ref": 0.9995499999999999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.8,
+      "a3": 0.7,
+      "a4": 0.85
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0010",
+    "gold": "Yes",
+    "ref": 0.0016875000000000084,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.85,
+      "a3": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0011",
+    "gold": "Yes",
+    "ref": 0.985,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.8
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0012",
+    "gold": "Yes",
+    "ref": 0.9999750000000001,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.8,
+      "a3": 0.75,
+      "a4": 0.6,
+      "a5": 0.5
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a5",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.75
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0013",
+    "gold": "Yes",
+    "ref": 0.9999775,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.9,
+      "a4": 0.85,
+      "a5": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0014",
+    "gold": "Yes",
+    "ref": 0.95,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0015",
+    "gold": "Yes",
+    "ref": 0.9998875,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8,
+      "a4": 0.7,
+      "a5": 0.75
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0016",
+    "gold": "Yes",
+    "ref": 0.9981375,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.7,
+      "a4": 0.95,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a5",
+        "type": "attack",
+        "confidence": 0.8
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0017",
+    "gold": "Yes",
+    "ref": 0.944,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.8,
+      "a3": 0.6
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "attack",
+        "confidence": 0.7
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0018",
+    "gold": "Yes",
+    "ref": 0.9995,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.8,
+      "a3": 0.95
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0019",
+    "gold": "Yes",
+    "ref": 0.99999983125,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a4": 0.85,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0020",
+    "gold": "Yes",
+    "ref": 0.999925,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8,
+      "a4": 0.75,
+      "a5": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a5",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0021",
+    "gold": "Yes",
+    "ref": 0.999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.8,
+      "a3": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0022",
+    "gold": "Yes",
+    "ref": 0.999976,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.7,
+      "a4": 0.8,
+      "a5": 0.6
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0023",
+    "gold": "Yes",
+    "ref": 0.99925,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a4": 0.9
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0024",
+    "gold": "Yes",
+    "ref": 0.749325,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.7,
+      "a4": 0.5
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.6
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0025",
+    "gold": "Yes",
+    "ref": 0.9999962499999999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.9,
+      "a4": 0.95,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0026",
+    "gold": "Yes",
+    "ref": 0.9999549999999999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.8,
+      "a3": 0.85
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0027",
+    "gold": "Yes",
+    "ref": 0.003750000000000031,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a2": 0.95,
+      "a4": 0.85
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 1.0
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0028",
+    "gold": "Yes",
+    "ref": 0.999985,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a4": 0.9,
+      "a5": 0.8
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0029",
+    "gold": "Yes",
+    "ref": 0.9999549999999999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0030",
+    "gold": "Yes",
+    "ref": 0.9995499999999999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0031",
+    "gold": "Yes",
+    "ref": 0.9999925000000001,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0032",
+    "gold": "Yes",
+    "ref": 0.999985,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a4": 0.8,
+      "a6": 0.7
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0033",
+    "gold": "Yes",
+    "ref": 0.999999984375,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.95,
+      "a3": 0.9,
+      "a4": 0.95,
+      "a5": 0.95
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0034",
+    "gold": "Yes",
+    "ref": 0.99925,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a4": 0.85,
+      "a5": 0.9
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0035",
+    "gold": "Yes",
+    "ref": 0.9999549999999999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0036",
+    "gold": "Yes",
+    "ref": 0.99925,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.8,
+      "a3": 0.7,
+      "a4": 0.75
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0037",
+    "gold": "Yes",
+    "ref": 0.9999915625,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8,
+      "a4": 0.75,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a5",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0038",
+    "gold": "Yes",
+    "ref": 0.9999578124999999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.85,
+      "a3": 0.7,
+      "a4": 0.75,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0039",
+    "gold": "Yes",
+    "ref": 0.9999899999999999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.8,
+      "a5": 0.75
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0040",
+    "gold": "Yes",
+    "ref": 0.99999984375,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.95,
+      "a4": 0.95
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0041",
+    "gold": "No",
+    "ref": 7.499999999999174e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.8,
+      "a3": 0.75,
+      "a4": 0.9
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0042",
+    "gold": "No",
+    "ref": 0.007500000000000007,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0043",
+    "gold": "No",
+    "ref": 6.250000000002087e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.95,
+      "a3": 0.95
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 1.0
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 1.0
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 1.0
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0044",
+    "gold": "No",
+    "ref": 1.4999999999987246e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.85,
+      "a3": 0.75,
+      "a4": 0.6,
+      "a5": 0.8
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0045",
+    "gold": "No",
+    "ref": 2.531250000159524e-07,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a4": 0.9,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a5",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0046",
+    "gold": "No",
+    "ref": 5.624999999997993e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a3": 0.95,
+      "a4": 0.85
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0047",
+    "gold": "No",
+    "ref": 2.4999999999997247e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.95,
+      "a3": 0.9,
+      "a4": 0.84
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0048",
+    "gold": "No",
+    "ref": 0.003124999999999989,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a2": 0.75,
+      "a3": 0.75,
+      "a4": 0.9
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0049",
+    "gold": "No",
+    "ref": 0.99971875,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.75,
+      "a4": 0.85
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0050",
+    "gold": "No",
+    "ref": 0.00014999999999998348,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a3": 0.9,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.7
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0051",
+    "gold": "No",
+    "ref": 1.4999999999987246e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8,
+      "a4": 0.75,
+      "a5": 0.8
+    },
+    "edges": [
+      {
+        "source": "a5",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0052",
+    "gold": "No",
+    "ref": 0.0015000000000000013,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.85,
+      "a3": 0.9
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0053",
+    "gold": "No",
+    "ref": 0.0037499999999999756,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a4": 0.75,
+      "a5": 0.7
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0054",
+    "gold": "No",
+    "ref": 0.0007499999999999729,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0055",
+    "gold": "No",
+    "ref": 0.0050000000000000044,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a3": 0.9,
+      "a4": 0.9
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0056",
+    "gold": "No",
+    "ref": 0.0003750000000000142,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8,
+      "a4": 0.75
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0057",
+    "gold": "No",
+    "ref": 0.0016875000000000084,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.85
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0058",
+    "gold": "No",
+    "ref": 1.125000000001819e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.85
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0059",
+    "gold": "No",
+    "ref": 0.0022500000000000298,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0060",
+    "gold": "No",
+    "ref": 3.796875000000588e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.85,
+      "a3": 0.85,
+      "a4": 0.85,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0061",
+    "gold": "No",
+    "ref": 0.00093749999999998,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.8,
+      "a3": 0.75
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0062",
+    "gold": "No",
+    "ref": 0.9999775,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a4": 0.8,
+      "a5": 0.75
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0063",
+    "gold": "No",
+    "ref": 1.0125000000082984e-06,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8,
+      "a4": 0.85
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0064",
+    "gold": "No",
+    "ref": 4.500000000001725e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.85,
+      "a4": 0.8,
+      "a5": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0065",
+    "gold": "No",
+    "ref": 0.00013499999999999623,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.85,
+      "a3": 0.9,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0066",
+    "gold": "No",
+    "ref": 0.0007499999999999729,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.9
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0067",
+    "gold": "No",
+    "ref": 0.0020000000000000018,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.8,
+      "a3": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0068",
+    "gold": "No",
+    "ref": 0.007500000000000007,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a3": 0.9,
+      "a4": 0.85
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0069",
+    "gold": "No",
+    "ref": 0.0007499999999999729,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.9
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0070",
+    "gold": "No",
+    "ref": 4.500000000001725e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a4": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0071",
+    "gold": "No",
+    "ref": 0.00022499999999997522,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0072",
+    "gold": "No",
+    "ref": 0.0005000000000000004,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.9
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0073",
+    "gold": "No",
+    "ref": 0.00022499999999997522,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0074",
+    "gold": "No",
+    "ref": 1.518749999984692e-06,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.85,
+      "a3": 0.8,
+      "a4": 0.85
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.8
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0075",
+    "gold": "No",
+    "ref": 4.500000000001725e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a4": 0.8,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0076",
+    "gold": "No",
+    "ref": 6.0749999999998305e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a3": 0.85,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0077",
+    "gold": "No",
+    "ref": 0.007500000000000007,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0078",
+    "gold": "No",
+    "ref": 1.8000000000018e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a3": 0.85,
+      "a4": 0.8
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0079",
+    "gold": "No",
+    "ref": 0.007500000000000007,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a3": 0.9,
+      "a4": 0.85
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0080",
+    "gold": "No",
+    "ref": 1.125000000001819e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8,
+      "a4": 0.75
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "contract_nli",
+    "case": "contract_nli_confidentiality_of_agreement:test_0081",
+    "gold": "No",
+    "ref": 0.00014999999999998348,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.8,
+      "a4": 0.85
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0000",
+    "gold": "No",
+    "ref": 5.624999999997993e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a4": 0.8,
+      "a5": 0.75
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0001",
+    "gold": "No",
+    "ref": 0.00022499999999997522,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.85,
+      "a4": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0002",
+    "gold": "No",
+    "ref": 0.015000000000000013,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.8
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0003",
+    "gold": "No",
+    "ref": 0.00022499999999997522,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0004",
+    "gold": "No",
+    "ref": 0.0011249999999999871,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.8,
+      "a3": 0.75,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0005",
+    "gold": "No",
+    "ref": 0.00028125000000001066,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a3": 0.85,
+      "a4": 0.75
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.7
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0006",
+    "gold": "No",
+    "ref": 5.625000000009095e-06,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.7,
+      "a2": 0.8,
+      "a3": 0.85,
+      "a4": 0.75,
+      "a5": 0.8,
+      "a6": 0.85,
+      "a7": 0.8,
+      "a8": 0.75
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a6",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a7",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a8",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0007",
+    "gold": "No",
+    "ref": 0.015000000000000013,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.8
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0008",
+    "gold": "No",
+    "ref": 0.38149999999999995,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.75,
+      "a2": 0.7,
+      "a3": 0.65,
+      "a4": 0.7,
+      "a5": 0.4
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "attack",
+        "confidence": 0.7
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.8
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.75
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0009",
+    "gold": "No",
+    "ref": 0.48760000000000003,
+    "label": "No",
+    "policy": "UNCERTAIN",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a3": 0.6,
+      "a4": 0.5,
+      "a5": 0.7,
+      "a6": 0.5
+    },
+    "edges": [
+      {
+        "source": "a5",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.7
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "attack",
+        "confidence": 0.6
+      },
+      {
+        "source": "a6",
+        "target": "a1",
+        "type": "attack",
+        "confidence": 0.6
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.7
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.6
+      },
+      {
+        "source": "a6",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.6
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0010",
+    "gold": "No",
+    "ref": 0.9992125000000001,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.8,
+      "a3": 0.65
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.75
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0011",
+    "gold": "No",
+    "ref": 1.0125000005078988e-08,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8,
+      "a4": 0.85,
+      "a6": 0.9
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.75
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a6",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0012",
+    "gold": "No",
+    "ref": 0.9995,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.9,
+      "a4": 0.95
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0013",
+    "gold": "No",
+    "ref": 0.009599999999999997,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.6,
+      "a2": 0.7,
+      "a3": 0.6
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.7
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.7
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.8
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.7
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0014",
+    "gold": "No",
+    "ref": 4.500000000001725e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0015",
+    "gold": "No",
+    "ref": 0.4725,
+    "label": "No",
+    "policy": "UNCERTAIN",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.9,
+      "a3": 0.75,
+      "a4": 0.6
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.7
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0016",
+    "gold": "No",
+    "ref": 0.01200000000000001,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.7,
+      "a3": 0.5,
+      "a4": 0.6
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.8
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.6
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0017",
+    "gold": "No",
+    "ref": 0.60625,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.85,
+      "a3": 0.6,
+      "a4": 0.5,
+      "a5": 0.5
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "attack",
+        "confidence": 0.7
+      },
+      {
+        "source": "a5",
+        "target": "a2",
+        "type": "attack",
+        "confidence": 0.6
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0018",
+    "gold": "No",
+    "ref": 0.31800000000000006,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.7,
+      "a2": 0.6,
+      "a3": 0.6,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.7
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.8
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.7
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.7
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0019",
+    "gold": "No",
+    "ref": 0.0050000000000000044,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 1.0
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0020",
+    "gold": "No",
+    "ref": 1.3499999999999623e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.88
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.92
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0021",
+    "gold": "No",
+    "ref": 0.0011249999999999871,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.7,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0022",
+    "gold": "No",
+    "ref": 0.003750000000000031,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.85,
+      "a4": 0.6
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 1.0
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 1.0
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0023",
+    "gold": "No",
+    "ref": 0.5524249999999999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a4": 0.95,
+      "a5": 0.7,
+      "a6": 0.8,
+      "a8": 0.65,
+      "a9": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a6",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.8
+      },
+      {
+        "source": "a8",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.75
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0024",
+    "gold": "No",
+    "ref": 0.007500000000000007,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.7
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 1.0
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0025",
+    "gold": "No",
+    "ref": 0.0025000000000000022,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a3": 0.95,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0026",
+    "gold": "No",
+    "ref": 2.8124999999989964e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.85,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0027",
+    "gold": "No",
+    "ref": 0.00018000000000001348,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.7,
+      "a3": 0.8,
+      "a4": 0.8,
+      "a6": 0.7
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a6",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0028",
+    "gold": "No",
+    "ref": 2.8124999999989964e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.85,
+      "a4": 0.8,
+      "a5": 0.85,
+      "a6": 0.75
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a6",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0029",
+    "gold": "No",
+    "ref": 2.3437500001888267e-07,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.8,
+      "a3": 0.75,
+      "a5": 0.7,
+      "a6": 0.95,
+      "a8": 0.75
+    },
+    "edges": [
+      {
+        "source": "a8",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "a6",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "a6",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a6",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "a6",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a6",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0030",
+    "gold": "No",
+    "ref": 0.016087500000000032,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.7,
+      "a3": 0.85,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "attack",
+        "confidence": 0.8
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.75
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0031",
+    "gold": "No",
+    "ref": 7.499999999999174e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a3": 0.8,
+      "a4": 0.95,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0032",
+    "gold": "No",
+    "ref": 0.3575,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.7
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "attack",
+        "confidence": 0.7
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 1.0
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0033",
+    "gold": "Yes",
+    "ref": 0.9999750000000001,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.95,
+      "a3": 0.8,
+      "a4": 0.9,
+      "a6": 0.9
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a6",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0034",
+    "gold": "Yes",
+    "ref": 0.99999595,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.8,
+      "a3": 0.9,
+      "a4": 0.7,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a5",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0035",
+    "gold": "Yes",
+    "ref": 0.9998875,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.85,
+      "a3": 0.95,
+      "a4": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0036",
+    "gold": "Yes",
+    "ref": 0.99995,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.95,
+      "a3": 0.9,
+      "a5": 0.8
+    },
+    "edges": [
+      {
+        "source": "a5",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 1.0
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 1.0
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0037",
+    "gold": "Yes",
+    "ref": 0.9991,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.8,
+      "a4": 0.9,
+      "a5": 0.7
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a4",
+        "type": "support",
+        "confidence": 1.0
+      },
+      {
+        "source": "a5",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 1.0
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0038",
+    "gold": "Yes",
+    "ref": 0.999999971875,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.95,
+      "a3": 0.85,
+      "a4": 0.85,
+      "a5": 0.9,
+      "a6": 0.95
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a6",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0039",
+    "gold": "Yes",
+    "ref": 0.643375,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.95,
+      "a4": 0.75
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0040",
+    "gold": "Yes",
+    "ref": 0.9999971875,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a5": 0.95,
+      "a6": 0.8,
+      "a7": 0.85,
+      "a8": 0.75
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a6",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a7",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a8",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a7",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0041",
+    "gold": "Yes",
+    "ref": 0.5124625,
+    "label": "Yes",
+    "policy": "UNCERTAIN",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.95,
+      "a4": 0.85,
+      "a5": 0.5,
+      "a6": 0.4
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "a3",
+        "type": "attack",
+        "confidence": 0.6
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.6
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0042",
+    "gold": "Yes",
+    "ref": 0.999925,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.95,
+      "a3": 0.85,
+      "a4": 0.8
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0043",
+    "gold": "Yes",
+    "ref": 0.9999999831249999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a4": 0.9,
+      "a5": 0.7,
+      "a6": 0.95
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a6",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a6",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0044",
+    "gold": "Yes",
+    "ref": 0.98670625,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.95,
+      "a3": 0.75,
+      "a4": 0.85,
+      "a5": 0.7,
+      "a6": 0.8
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "attack",
+        "confidence": 0.75
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a6",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0045",
+    "gold": "Yes",
+    "ref": 0.9994000000000001,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.8,
+      "a3": 0.9,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0046",
+    "gold": "Yes",
+    "ref": 0.997,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.9,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0047",
+    "gold": "No",
+    "ref": 0.0015000000000000013,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a5": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0048",
+    "gold": "Yes",
+    "ref": 0.999994375,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.95,
+      "a4": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0049",
+    "gold": "Yes",
+    "ref": 0.9999999998417969,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.9,
+      "a3": 0.95,
+      "a4": 0.95,
+      "a5": 0.7,
+      "a6": 0.85,
+      "a7": 0.75
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a6",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a7",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.75
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a6",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a7",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0050",
+    "gold": "Yes",
+    "ref": 0.999985,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.95,
+      "a3": 0.85,
+      "a4": 0.8,
+      "a5": 0.7,
+      "a6": 0.8
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a6",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0051",
+    "gold": "Yes",
+    "ref": 0.9998875,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.95,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0052",
+    "gold": "Yes",
+    "ref": 1.6875000000138307e-06,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.95,
+      "a3": 0.85,
+      "a4": 0.85,
+      "a5": 0.8
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0053",
+    "gold": "No",
+    "ref": 0.27030000000000004,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.9,
+      "a3": 0.8,
+      "a4": 0.85,
+      "a5": 0.8,
+      "a6": 0.6
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a6",
+        "target": "a2",
+        "type": "attack",
+        "confidence": 0.7
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0054",
+    "gold": "Yes",
+    "ref": 0.058499999999999996,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.95,
+      "a4": 0.7,
+      "a5": 0.5,
+      "a6": 0.6
+    },
+    "edges": [
+      {
+        "source": "a6",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "attack",
+        "confidence": 0.7
+      },
+      {
+        "source": "a5",
+        "target": "a2",
+        "type": "attack",
+        "confidence": 0.5
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.7
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.5
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0055",
+    "gold": "Yes",
+    "ref": 0.999625,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.95,
+      "a3": 0.85,
+      "a4": 0.6
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0056",
+    "gold": "Yes",
+    "ref": 0.99975,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.95,
+      "a5": 1.0
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0057",
+    "gold": "Yes",
+    "ref": 0.99,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.8
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0058",
+    "gold": "Yes",
+    "ref": 1.0,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.9,
+      "a4": 1.0,
+      "a5": 0.8
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a4",
+        "type": "support",
+        "confidence": 1.0
+      },
+      {
+        "source": "a2",
+        "target": "a4",
+        "type": "support",
+        "confidence": 1.0
+      },
+      {
+        "source": "a3",
+        "target": "a4",
+        "type": "support",
+        "confidence": 1.0
+      },
+      {
+        "source": "a5",
+        "target": "a4",
+        "type": "support",
+        "confidence": 1.0
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 1.0
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0059",
+    "gold": "Yes",
+    "ref": 0.5924999999999999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a4": 0.85,
+      "a5": 0.8
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0060",
+    "gold": "Yes",
+    "ref": 0.59975,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.95,
+      "a5": 0.8
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0061",
+    "gold": "Yes",
+    "ref": 0.9995,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.95,
+      "a3": 0.8,
+      "a4": 0.7
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0062",
+    "gold": "Yes",
+    "ref": 0.9991,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.7,
+      "a3": 0.9,
+      "a4": 0.7,
+      "a5": 0.6
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0063",
+    "gold": "Yes",
+    "ref": 0.999995,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a3": 0.9,
+      "a4": 0.95,
+      "a6": 0.8
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a6",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0064",
+    "gold": "Yes",
+    "ref": 0.6994,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a3": 0.7,
+      "a4": 0.8,
+      "a5": 0.8,
+      "a6": 0.9,
+      "a7": 0.6,
+      "a8": 0.5
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a5",
+        "target": "a6",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a6",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a7",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.6
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0065",
+    "gold": "Yes",
+    "ref": 0.9998199999999999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a4": 0.7,
+      "a5": 0.6
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0066",
+    "gold": "Yes",
+    "ref": 0.998875,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.95,
+      "a3": 0.85,
+      "a4": 0.7,
+      "a5": 0.8
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0067",
+    "gold": "Yes",
+    "ref": 0.66749,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.95,
+      "a4": 0.8,
+      "a5": 0.7,
+      "a6": 0.8
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a5",
+        "target": "a3",
+        "type": "attack",
+        "confidence": 0.7
+      },
+      {
+        "source": "a6",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0068",
+    "gold": "Yes",
+    "ref": 0.9994375,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.85,
+      "a2": 0.9,
+      "a3": 0.7,
+      "a4": 0.75
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0069",
+    "gold": "Yes",
+    "ref": 0.744,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.8,
+      "a3": 0.9,
+      "a4": 0.5
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "attack",
+        "confidence": 0.6
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.6
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0070",
+    "gold": "Yes",
+    "ref": 0.643375,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a4": 0.95,
+      "a5": 0.75
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "a4",
+        "type": "attack",
+        "confidence": 0.7
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0071",
+    "gold": "Yes",
+    "ref": 0.99998875,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.95,
+      "a3": 0.85,
+      "a4": 0.8,
+      "a5": 0.7,
+      "a6": 0.6
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0072",
+    "gold": "No",
+    "ref": 0.4056875,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.7,
+      "a4": 0.9,
+      "a5": 0.85,
+      "a6": 0.8,
+      "a7": 0.75
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "a4",
+        "type": "attack",
+        "confidence": 0.75
+      },
+      {
+        "source": "a6",
+        "target": "a4",
+        "type": "attack",
+        "confidence": 0.8
+      },
+      {
+        "source": "a7",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.7
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.75
+      },
+      {
+        "source": "a6",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.8
+      },
+      {
+        "source": "a7",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.7
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0073",
+    "gold": "Yes",
+    "ref": 0.999775,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a4": 0.95,
+      "a5": 0.7
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a4",
+        "type": "support",
+        "confidence": 1.0
+      },
+      {
+        "source": "a5",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 1.0
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0074",
+    "gold": "No",
+    "ref": 0.40125,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a3": 0.85,
+      "a4": 0.75,
+      "a5": 0.65
+    },
+    "edges": [
+      {
+        "source": "a5",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.8
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0075",
+    "gold": "Yes",
+    "ref": 5.399999999933236e-07,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a4": 0.85,
+      "a5": 0.8,
+      "a7": 0.8,
+      "a9": 0.8,
+      "a10": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a7",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a9",
+        "target": "a10",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a7",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a9",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a10",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0076",
+    "gold": "No",
+    "ref": 0.52,
+    "label": "Yes",
+    "policy": "UNCERTAIN",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a4": 0.7,
+      "a5": 0.75,
+      "a6": 0.5
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.7
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.75
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0077",
+    "gold": "No",
+    "ref": 0.9975,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.9,
+      "a3": 0.75,
+      "a4": 0.6
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0078",
+    "gold": "No",
+    "ref": 0.99975,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.9,
+      "a3": 0.95,
+      "a4": 0.6,
+      "a5": 0.5
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0079",
+    "gold": "No",
+    "ref": 0.5981249999999999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.85,
+      "a3": 0.8,
+      "a4": 0.75,
+      "a5": 0.5
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0080",
+    "gold": "No",
+    "ref": 0.0014399999999999968,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.6,
+      "a2": 0.6,
+      "a3": 0.8,
+      "a4": 0.7,
+      "a5": 0.7
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0081",
+    "gold": "No",
+    "ref": 0.0007499999999999729,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.8,
+      "a3": 0.95,
+      "a4": 0.85,
+      "a5": 0.8,
+      "a6": 0.7
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a6",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a6",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0082",
+    "gold": "No",
+    "ref": 1.5625001292818297e-10,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.95,
+      "a3": 0.95,
+      "a4": 0.8,
+      "a5": 0.95
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0083",
+    "gold": "No",
+    "ref": 0.0,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 1.0,
+      "a3": 0.95,
+      "a5": 0.9
+    },
+    "edges": [
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 1.0
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0084",
+    "gold": "Yes",
+    "ref": 1.874999999984528e-06,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.9,
+      "a3": 0.9,
+      "a4": 0.85,
+      "a5": 0.95
+    },
+    "edges": [
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0085",
+    "gold": "No",
+    "ref": 0.999988,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.8,
+      "a3": 0.8,
+      "a4": 0.7,
+      "a5": 0.9,
+      "a6": 0.9
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a6",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0086",
+    "gold": "No",
+    "ref": 0.9995,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a3": 0.9,
+      "a4": 0.95
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0087",
+    "gold": "No",
+    "ref": 0.007500000000000007,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.95,
+      "a2": 0.8,
+      "a3": 0.7,
+      "a5": 0.7
+    },
+    "edges": [
+      {
+        "source": "a5",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a1",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0088",
+    "gold": "No",
+    "ref": 3.5999997427538233e-10,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.9,
+      "a3": 0.85,
+      "a4": 0.8,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a5",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0089",
+    "gold": "No",
+    "ref": 0.0022499999999999742,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a3": 0.9,
+      "a4": 0.85,
+      "a5": 0.7
+    },
+    "edges": [
+      {
+        "source": "a4",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.8
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0090",
+    "gold": "No",
+    "ref": 2.249999999998087e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.95,
+      "a3": 0.85,
+      "a4": 0.8,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a3",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0091",
+    "gold": "No",
+    "ref": 1.125000000001819e-05,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.9,
+      "a2": 0.95,
+      "a3": 0.8,
+      "a4": 0.85,
+      "a5": 0.85
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a4",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a5",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0092",
+    "gold": "No",
+    "ref": 9.000000000258801e-07,
+    "label": "No",
+    "policy": "No",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.9,
+      "a3": 0.7,
+      "a4": 0.95
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a3",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.95
+      }
+    ]
+  },
+  {
+    "task": "hearsay",
+    "case": "hearsay:test_0093",
+    "gold": "Yes",
+    "ref": 0.6921599999999999,
+    "label": "Yes",
+    "policy": "Yes",
+    "tau": {
+      "phi": 0.5,
+      "a1": 0.8,
+      "a2": 0.9,
+      "a4": 0.95,
+      "a5": 0.6
+    },
+    "edges": [
+      {
+        "source": "a1",
+        "target": "a2",
+        "type": "support",
+        "confidence": 0.9
+      },
+      {
+        "source": "a2",
+        "target": "a4",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "a2",
+        "type": "attack",
+        "confidence": 0.8
+      },
+      {
+        "source": "a2",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a4",
+        "target": "phi",
+        "type": "support",
+        "confidence": 0.95
+      },
+      {
+        "source": "a5",
+        "target": "phi",
+        "type": "attack",
+        "confidence": 0.8
+      }
+    ]
+  }
+]

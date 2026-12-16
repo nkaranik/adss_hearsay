@@ -1,49 +1,16 @@
-@'
-# Python cache/files
 __pycache__/
 *.py[cod]
-*$py.class
-
-# Virtual environments
-venv/
-env/
+.pytest_cache/
 .venv/
-ENV/
-
-# Environment variables / secrets
-.env
-.env.*
-!.env.example
-
-# IDE/editor
+venv/
+.env*
+.streamlit/
+artifacts/
+/data/
+!src/data/
+*.log
+*.key
+*.pem
 .vscode/
 .idea/
-
-# OS files
 .DS_Store
-Thumbs.db
-
-# Test/coverage
-.pytest_cache/
-.coverage
-htmlcov/
-
-# Build/distribution
-build/
-dist/
-*.egg-info/
-
-# Jupyter
-.ipynb_checkpoints/
-
-# Logs
-*.log
-
-# Local databases
-*.sqlite3
-*.db
-'@ | Set-Content .gitignore
-.venv1/
-
-.venv1/
-.venv]/

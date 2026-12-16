@@ -1,0 +1,350 @@
+{
+  "case_id": "lumbar_worked_example",
+  "input_text": "Eleanor Price is 68 years old and has a two-year history of low back and leg pain. Her symptoms became much worse over the previous six months. Pain radiates to both legs, she has numbness in the feet, weakness in the right foot, difficulty walking more than 50 meters, relief when sitting or bending forward, two recent falls, and poor sleep due to pain. She tried physical therapy for four months, anti-inflammatory and neuropathic pain medication, and two epidural steroid injections, but these produced only temporary or limited relief. MRI findings show severe lumbar spinal stenosis at L4-L5, grade 1 degenerative spondylolisthesis, and nerve root compression. Her medical history includes hypertension and well-controlled type 2 diabetes.",
+  "phi_text": "Should Eleanor Price undergo lumbar decompression surgery?",
+  "gold_label": null,
+  "extraction": {
+    "case_id": "lumbar_worked_example",
+    "input_text": "Eleanor Price is 68 years old and has a two-year history of low back and leg pain. Her symptoms became much worse over the previous six months. Pain radiates to both legs, she has numbness in the feet, weakness in the right foot, difficulty walking more than 50 meters, relief when sitting or bending forward, two recent falls, and poor sleep due to pain. She tried physical therapy for four months, anti-inflammatory and neuropathic pain medication, and two epidural steroid injections, but these produced only temporary or limited relief. MRI findings show severe lumbar spinal stenosis at L4-L5, grade 1 degenerative spondylolisthesis, and nerve root compression. Her medical history includes hypertension and well-controlled type 2 diabetes.",
+    "claim": {
+      "id": "phi",
+      "text": "Should Eleanor Price undergo lumbar decompression surgery?"
+    },
+    "arguments": [
+      {
+        "id": "a1",
+        "text": "Severe L4-L5 stenosis with nerve root compression structurally justifies decompression.",
+        "stance_to_claim": "support",
+        "claim_relation": {
+          "type": "support",
+          "confidence": 0.9,
+          "justification": "Direct structural indication for surgery per clinical guidelines."
+        },
+        "legal_rule": "Anatomical compression warrants decompression to prevent deficit.",
+        "evidence_span": "MRI findings show severe lumbar spinal stenosis at L4-L5... nerve root compression",
+        "confidence": 0.95
+      },
+      {
+        "id": "a2",
+        "text": "Failed PT, medications, and two ESIs show conservative management is exhausted.",
+        "stance_to_claim": "support",
+        "claim_relation": {
+          "type": "support",
+          "confidence": 0.85,
+          "justification": "Direct criterion indicating surgery is next appropriate step."
+        },
+        "legal_rule": "Exhaustion of conservative care supports surgical indication.",
+        "evidence_span": "tried physical therapy... anti-inflammatory... two epidural steroid injections... limited relief",
+        "confidence": 0.9
+      },
+      {
+        "id": "a3",
+        "text": "Right foot weakness and bilateral numbness indicate progressive neurological deficit.",
+        "stance_to_claim": "support",
+        "claim_relation": {
+          "type": "support",
+          "confidence": 0.9,
+          "justification": "Direct indication of nerve damage requiring intervention."
+        },
+        "legal_rule": "Progressive neurological deficit mandates surgical evaluation.",
+        "evidence_span": "weakness in the right foot, numbness in the feet",
+        "confidence": 0.95
+      },
+      {
+        "id": "a4",
+        "text": "Grade 1 spondylolisthesis risks postoperative instability, complicating decompression.",
+        "stance_to_claim": "attack",
+        "claim_relation": {
+          "type": "attack",
+          "confidence": 0.75,
+          "justification": "Direct complication that may require fusion or delay surgery."
+        },
+        "legal_rule": "Spondylolisthesis increases surgical complexity and risk.",
+        "evidence_span": "grade 1 degenerative spondylolisthesis",
+        "confidence": 0.8
+      },
+      {
+        "id": "a5",
+        "text": "Age 68 with HTN and diabetes increases perioperative morbidity and delays recovery.",
+        "stance_to_claim": "attack",
+        "claim_relation": {
+          "type": "attack",
+          "confidence": 0.7,
+          "justification": "Direct comorbidity risk that weighs against immediate surgery."
+        },
+        "legal_rule": "Comorbidities elevate surgical risk and require optimization.",
+        "evidence_span": "68 years old... hypertension and well-controlled type 2 diabetes",
+        "confidence": 0.8
+      },
+      {
+        "id": "a6",
+        "text": "Walking <50m and recent falls demonstrate severe functional impairment and safety risk.",
+        "stance_to_claim": "support",
+        "claim_relation": {
+          "type": "support",
+          "confidence": 0.85,
+          "justification": "Direct indication of quality of life and safety impact."
+        },
+        "legal_rule": "Severe functional impairment supports intervention necessity.",
+        "evidence_span": "difficulty walking more than 50 meters, two recent falls",
+        "confidence": 0.9
+      }
+    ],
+    "relations": [
+      {
+        "source": "a6",
+        "target": "a3",
+        "type": "support",
+        "confidence": 0.85
+      },
+      {
+        "source": "a4",
+        "target": "a1",
+        "type": "attack",
+        "confidence": 0.75
+      },
+      {
+        "source": "a2",
+        "target": "a1",
+        "type": "support",
+        "confidence": 0.85
+      }
+    ],
+    "extraction_model": "",
+    "raw_llm_response": "{\n  \"case_id\": \"lumbar_worked_example\",\n  \"phi\": \"Should Eleanor Price undergo lumbar decompression surgery?\",\n  \"arguments\": [\n    {\n      \"id\": \"a1\",\n      \"text\": \"Severe L4-L5 stenosis with nerve root compression structurally justifies decompression.\",\n      \"stance_to_claim\": \"support\",\n      \"claim_relation\": {\n        \"type\": \"support\",\n        \"confidence\": 0.9,\n        \"justification\": \"Direct structural indication for surgery per clinical guidelines.\"\n      },\n      \"legal_rule\": \"Anatomical compression warrants decompression to prevent deficit.\",\n      \"evidence_span\": \"MRI findings show severe lumbar spinal stenosis at L4-L5... nerve root compression\",\n      \"confidence\": 0.95,\n      \"tau\": 0.9,\n      \"rubric\": {\n        \"relevance\": 0.95,\n        \"factual_grounding\": 0.95,\n        \"specificity\": 0.9,\n        \"logical_coherence\": 0.95,\n        \"applicability\": 0.9\n      },\n      \"justification\": \"Strong direct support based on clear imaging evidence.\"\n    },\n    {\n      \"id\": \"a2\",\n      \"text\": \"Failed PT, medications, and two ESIs show conservative management is exhausted.\",\n      \"stance_to_claim\": \"support\",\n      \"claim_relation\": {\n        \"type\": \"support\",\n        \"confidence\": 0.85,\n        \"justification\": \"Direct criterion indicating surgery is next appropriate step.\"\n      },\n      \"legal_rule\": \"Exhaustion of conservative care supports surgical indication.\",\n      \"evidence_span\": \"tried physical therapy... anti-inflammatory... two epidural steroid injections... limited relief\",\n      \"confidence\": 0.9,\n      \"tau\": 0.85,\n      \"rubric\": {\n        \"relevance\": 0.9,\n        \"factual_grounding\": 0.9,\n        \"specificity\": 0.85,\n        \"logical_coherence\": 0.9,\n        \"applicability\": 0.85\n      },\n      \"justification\": \"Direct support based on documented treatment failure.\"\n    },\n    {\n      \"id\": \"a3\",\n      \"text\": \"Right foot weakness and bilateral numbness indicate progressive neurological deficit.\",\n      \"stance_to_claim\": \"support\",\n      \"claim_relation\": {\n        \"type\": \"support\",\n        \"confidence\": 0.9,\n        \"justification\": \"Direct indication of nerve damage requiring intervention.\"\n      },\n      \"legal_rule\": \"Progressive neurological deficit mandates surgical evaluation.\",\n      \"evidence_span\": \"weakness in the right foot, numbness in the feet\",\n      \"confidence\": 0.95,\n      \"tau\": 0.9,\n      \"rubric\": {\n        \"relevance\": 0.95,\n        \"factual_grounding\": 0.95,\n        \"specificity\": 0.9,\n        \"logical_coherence\": 0.95,\n        \"applicability\": 0.9\n      },\n      \"justification\": \"Direct support due to clear neurological signs.\"\n    },\n    {\n      \"id\": \"a4\",\n      \"text\": \"Grade 1 spondylolisthesis risks postoperative instability, complicating decompression.\",\n      \"stance_to_claim\": \"attack\",\n      \"claim_relation\": {\n        \"type\": \"attack\",\n        \"confidence\": 0.75,\n        \"justification\": \"Direct complication that may require fusion or delay surgery.\"\n      },\n      \"legal_rule\": \"Spondylolisthesis increases surgical complexity and risk.\",\n      \"evidence_span\": \"grade 1 degenerative spondylolisthesis\",\n      \"confidence\": 0.8,\n      \"tau\": 0.7,\n      \"rubric\": {\n        \"relevance\": 0.8,\n        \"factual_grounding\": 0.85,\n        \"specificity\": 0.75,\n        \"logical_coherence\": 0.8,\n        \"applicability\": 0.7\n      },\n      \"justification\": \"Direct attack based on anatomical risk factor.\"\n    },\n    {\n      \"id\": \"a5\",\n      \"text\": \"Age 68 with HTN and diabetes increases perioperative morbidity and delays recovery.\",\n      \"stance_to_claim\": \"attack\",\n      \"claim_relation\": {\n        \"type\": \"attack\",\n        \"confidence\": 0.7,\n        \"justification\": \"Direct comorbidity risk that weighs against immediate surgery.\"\n      },\n      \"legal_rule\": \"Comorbidities elevate surgical risk and require optimization.\",\n      \"evidence_span\": \"68 years old... hypertension and well-controlled type 2 diabetes\",\n      \"confidence\": 0.8,\n      \"tau\": 0.65,\n      \"rubric\": {\n        \"relevance\": 0.75,\n        \"factual_grounding\": 0.8,\n        \"specificity\": 0.7,\n        \"logical_coherence\": 0.75,\n        \"applicability\": 0.65\n      },\n      \"justification\": \"Direct attack based on patient demographics and history.\"\n    },\n    {\n      \"id\": \"a6\",\n      \"text\": \"Walking <50m and recent falls demonstrate severe functional impairment and safety risk.\",\n      \"stance_to_claim\": \"support\",\n      \"claim_relation\": {\n        \"type\": \"support\",\n        \"confidence\": 0.85,\n        \"justification\": \"Direct indication of quality of life and safety impact.\"\n      },\n      \"legal_rule\": \"Severe functional impairment supports intervention necessity.\",\n      \"evidence_span\": \"difficulty walking more than 50 meters, two recent falls\",\n      \"confidence\": 0.9,\n      \"tau\": 0.8,\n      \"rubric\": {\n        \"relevance\": 0.9,\n        \"factual_grounding\": 0.85,\n        \"specificity\": 0.85,\n        \"logical_coherence\": 0.9,\n        \"applicability\": 0.8\n      },\n      \"justification\": \"Direct support due to significant functional decline.\"\n    },\n    {\n      \"id\": \"a7\",\n      \"text\": \"Relief with sitting/flexion confirms neurogenic claudication, predicting surgical success.\",\n      \"stance_to_claim\": \"neutral\",\n      \"claim_relation\": {\n        \"type\": \"none\",\n        \"confidence\": 0.8,\n        \"justification\": \"Premise confirming diagnosis that supports a1.\"\n      },\n      \"legal_rule\": \"Flexion relief pattern validates stenosis etiology.\",\n      \"evidence_span\": \"relief when sitting or bending forward\",\n      \"confidence\": 0.85,\n      \"tau\": 0.7,\n      \"rubric\": {\n        \"relevance\": 0.8,\n        \"factual_grounding\": 0.85,\n        \"specificity\": 0.75,\n        \"logical_coherence\": 0.8,\n        \"applicability\": 0.7\n      },\n      \"justification\": \"Neutral premise supporting diagnostic accuracy for a1.\"\n    },\n    {\n      \"id\": \"a8\",\n      \"text\": \"Well-controlled diabetes reduces infection risk, mitigating comorbidity concerns.\",\n      \"stance_to_claim\": \"neutral\",\n      \"claim_relation\": {\n        \"type\": \"none\",\n        \"confidence\": 0.75,\n        \"justification\": \"Premise mitigating risk raised in a5.\"\n      },\n      \"legal_rule\": \"Controlled comorbidities lower perioperative risk profiles.\",\n      \"evidence_span\": \"well-controlled type 2 diabetes\",\n      \"confidence\": 0.8,\n      \"tau\": 0.65,\n      \"rubric\": {\n        \"relevance\": 0.7,\n        \"factual_grounding\": 0.75,\n        \"specificity\": 0.7,\n        \"logical_coherence\": 0.75,\n        \"applicability\": 0.65\n      },\n      \"justification\": \"Neutral premise mitigating risk factor in a5.\"\n    }\n  ],\n  \"relations\": [\n    {\n      \"source\": \"a7\",\n      \"target\": \"a1\",\n      \"type\": \"support\",\n      \"confidence\": 0.8\n    },\n    {\n      \"source\": \"a8\",\n      \"target\": \"a5\",\n      \"type\": \"support\",\n      \"confidence\": 0.75\n    },\n    {\n      \"source\": \"a6\",\n      \"target\": \"a3\",\n      \"type\": \"support\",\n      \"confidence\": 0.85\n    },\n    {\n      \"source\": \"a4\",\n      \"target\": \"a1\",\n      \"type\": \"attack\",\n      \"confidence\": 0.75\n    },\n    {\n      \"source\": \"a2\",\n      \"target\": \"a1\",\n      \"type\": \"support\",\n      \"confidence\": 0.85\n    }\n  ]\n}",
+    "parse_error": null,
+    "n_raw_arguments": 8
+  },
+  "strengths": [
+    {
+      "argument_id": "a1",
+      "tau": 0.9,
+      "rubric": {
+        "legal_relevance": 0.95,
+        "factual_grounding": 0.95,
+        "specificity": 0.9,
+        "logical_coherence": 0.95,
+        "fre_801c_applicability": 0.9
+      },
+      "justification": "Strong direct support based on clear imaging evidence.",
+      "model": "combined"
+    },
+    {
+      "argument_id": "a2",
+      "tau": 0.85,
+      "rubric": {
+        "legal_relevance": 0.9,
+        "factual_grounding": 0.9,
+        "specificity": 0.85,
+        "logical_coherence": 0.9,
+        "fre_801c_applicability": 0.85
+      },
+      "justification": "Direct support based on documented treatment failure.",
+      "model": "combined"
+    },
+    {
+      "argument_id": "a3",
+      "tau": 0.9,
+      "rubric": {
+        "legal_relevance": 0.95,
+        "factual_grounding": 0.95,
+        "specificity": 0.9,
+        "logical_coherence": 0.95,
+        "fre_801c_applicability": 0.9
+      },
+      "justification": "Direct support due to clear neurological signs.",
+      "model": "combined"
+    },
+    {
+      "argument_id": "a4",
+      "tau": 0.7,
+      "rubric": {
+        "legal_relevance": 0.8,
+        "factual_grounding": 0.85,
+        "specificity": 0.75,
+        "logical_coherence": 0.8,
+        "fre_801c_applicability": 0.7
+      },
+      "justification": "Direct attack based on anatomical risk factor.",
+      "model": "combined"
+    },
+    {
+      "argument_id": "a5",
+      "tau": 0.65,
+      "rubric": {
+        "legal_relevance": 0.75,
+        "factual_grounding": 0.8,
+        "specificity": 0.7,
+        "logical_coherence": 0.75,
+        "fre_801c_applicability": 0.65
+      },
+      "justification": "Direct attack based on patient demographics and history.",
+      "model": "combined"
+    },
+    {
+      "argument_id": "a6",
+      "tau": 0.8,
+      "rubric": {
+        "legal_relevance": 0.9,
+        "factual_grounding": 0.85,
+        "specificity": 0.85,
+        "logical_coherence": 0.9,
+        "fre_801c_applicability": 0.8
+      },
+      "justification": "Direct support due to significant functional decline.",
+      "model": "combined"
+    }
+  ],
+  "solver_output": {
+    "case_id": "lumbar_worked_example",
+    "graph": {
+      "nodes": {
+        "phi": {
+          "id": "phi",
+          "text": "Should Eleanor Price undergo lumbar decompression surgery?",
+          "tau": 0.5,
+          "sigma": 0.5523065,
+          "is_claim": true
+        },
+        "a1": {
+          "id": "a1",
+          "text": "Severe L4-L5 stenosis with nerve root compression structurally justifies decompression.",
+          "tau": 0.9,
+          "sigma": 0.355,
+          "is_claim": false
+        },
+        "a2": {
+          "id": "a2",
+          "text": "Failed PT, medications, and two ESIs show conservative management is exhausted.",
+          "tau": 0.85,
+          "sigma": 0.85,
+          "is_claim": false
+        },
+        "a3": {
+          "id": "a3",
+          "text": "Right foot weakness and bilateral numbness indicate progressive neurological deficit.",
+          "tau": 0.9,
+          "sigma": 0.98,
+          "is_claim": false
+        },
+        "a4": {
+          "id": "a4",
+          "text": "Grade 1 spondylolisthesis risks postoperative instability, complicating decompression.",
+          "tau": 0.7,
+          "sigma": 0.7,
+          "is_claim": false
+        },
+        "a5": {
+          "id": "a5",
+          "text": "Age 68 with HTN and diabetes increases perioperative morbidity and delays recovery.",
+          "tau": 0.65,
+          "sigma": 0.65,
+          "is_claim": false
+        },
+        "a6": {
+          "id": "a6",
+          "text": "Walking <50m and recent falls demonstrate severe functional impairment and safety risk.",
+          "tau": 0.8,
+          "sigma": 0.8,
+          "is_claim": false
+        }
+      },
+      "edges": [
+        {
+          "source": "a6",
+          "target": "a3",
+          "type": "support",
+          "confidence": 0.85
+        },
+        {
+          "source": "a4",
+          "target": "a1",
+          "type": "attack",
+          "confidence": 0.75
+        },
+        {
+          "source": "a2",
+          "target": "a1",
+          "type": "support",
+          "confidence": 0.85
+        },
+        {
+          "source": "a1",
+          "target": "phi",
+          "type": "support",
+          "confidence": 0.9
+        },
+        {
+          "source": "a2",
+          "target": "phi",
+          "type": "support",
+          "confidence": 0.85
+        },
+        {
+          "source": "a3",
+          "target": "phi",
+          "type": "support",
+          "confidence": 0.9
+        },
+        {
+          "source": "a4",
+          "target": "phi",
+          "type": "attack",
+          "confidence": 0.75
+        },
+        {
+          "source": "a5",
+          "target": "phi",
+          "type": "attack",
+          "confidence": 0.7
+        },
+        {
+          "source": "a6",
+          "target": "phi",
+          "type": "support",
+          "confidence": 0.85
+        }
+      ],
+      "solver_type": "isbp"
+    },
+    "sigma_phi": 0.5523065,
+    "sigma_all": {
+      "phi": 0.5523065,
+      "a1": 0.355,
+      "a2": 0.85,
+      "a3": 0.98,
+      "a4": 0.7,
+      "a5": 0.65,
+      "a6": 0.8
+    },
+    "iterations": 1,
+    "final_residual": 0.0,
+    "converged": true,
+    "solver_type": "isbp",
+    "solver_status": "converged",
+    "node_count": 7,
+    "edge_count": 9,
+    "is_acyclic": true,
+    "strongly_connected_component_count": 7,
+    "cyclic_scc_sizes": [],
+    "error_message": null
+  },
+  "sigma_phi": 0.5523065,
+  "forced_binary_prediction": "Yes",
+  "policy_output": "Yes",
+  "genuine_score_abstention": false,
+  "operational_failure": false,
+  "failure_type": null,
+  "failure_message": null,
+  "uncertainty": {
+    "is_uncertain": false,
+    "sigma_phi": 0.5523065,
+    "threshold_low": 0.45,
+    "threshold_high": 0.55,
+    "escalation_triggered": false,
+    "escalation_actions": [],
+    "escalation_log": []
+  },
+  "hitl_interventions": [],
+  "pre_hitl_decision": null
+}
