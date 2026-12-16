@@ -1,0 +1,241 @@
+{
+  "case_id": "lumbar_worked_example",
+  "input_text": "Eleanor Price is 68 years old and has a two-year history of low back and leg pain. Her symptoms became much worse over the previous six months. Pain radiates to both legs, she has numbness in the feet, weakness in the right foot, difficulty walking more than 50 meters, relief when sitting or bending forward, two recent falls, and poor sleep due to pain. She tried physical therapy for four months, anti-inflammatory and neuropathic pain medication, and two epidural steroid injections, but these produced only temporary or limited relief. MRI findings show severe lumbar spinal stenosis at L4-L5, grade 1 degenerative spondylolisthesis, and nerve root compression. Her medical history includes hypertension and well-controlled type 2 diabetes.",
+  "claim": {
+    "text": "Should Eleanor Price undergo lumbar decompression surgery?"
+  },
+  "arguments": [
+    {
+      "id": "A1",
+      "text": "Symptoms are severe and persistent.",
+      "confidence": 0.9,
+      "legal_rule": "",
+      "stance_to_claim": "support",
+      "claim_relation": {
+        "type": "support",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "A2",
+      "text": "Function is clearly impaired.",
+      "confidence": 0.9,
+      "legal_rule": "",
+      "stance_to_claim": "support",
+      "claim_relation": {
+        "type": "support",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "A3",
+      "text": "There is progressive neurologic decline.",
+      "confidence": 0.9,
+      "legal_rule": "",
+      "stance_to_claim": "support",
+      "claim_relation": {
+        "type": "support",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "A4",
+      "text": "Conservative treatment has failed.",
+      "confidence": 0.9,
+      "legal_rule": "",
+      "stance_to_claim": "support",
+      "claim_relation": {
+        "type": "support",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "A5",
+      "text": "MRI shows a clear structural cause.",
+      "confidence": 0.9,
+      "legal_rule": "",
+      "stance_to_claim": "support",
+      "claim_relation": {
+        "type": "support",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "A6",
+      "text": "Quality of life is measurably reduced.",
+      "confidence": 0.8,
+      "legal_rule": "",
+      "stance_to_claim": "support",
+      "claim_relation": {
+        "type": "support",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "A7",
+      "text": "Delay may lead to further nerve damage.",
+      "confidence": 0.8,
+      "legal_rule": "",
+      "stance_to_claim": "support",
+      "claim_relation": {
+        "type": "support",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "A8",
+      "text": "Surgery carries risks such as infection, bleeding, anesthesia complications, and persistent symptoms.",
+      "confidence": 0.9,
+      "legal_rule": "",
+      "stance_to_claim": "attack",
+      "claim_relation": {
+        "type": "attack",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "A9",
+      "text": "Age and diabetes increase perioperative risk.",
+      "confidence": 0.8,
+      "legal_rule": "",
+      "stance_to_claim": "attack",
+      "claim_relation": {
+        "type": "attack",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "A10",
+      "text": "Recovery and rehabilitation may be long and difficult.",
+      "confidence": 0.8,
+      "legal_rule": "",
+      "stance_to_claim": "attack",
+      "claim_relation": {
+        "type": "attack",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "B1",
+      "text": "Severe symptoms alone do not prove surgery is necessary.",
+      "confidence": 0.8,
+      "legal_rule": "",
+      "stance_to_claim": "attack",
+      "claim_relation": {
+        "type": "none",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "B2",
+      "text": "Falls may have other causes besides spinal stenosis.",
+      "confidence": 0.8,
+      "legal_rule": "",
+      "stance_to_claim": "attack",
+      "claim_relation": {
+        "type": "none",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "B3",
+      "text": "Neurologic decline needs objective confirmation.",
+      "confidence": 0.8,
+      "legal_rule": "",
+      "stance_to_claim": "attack",
+      "claim_relation": {
+        "type": "none",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "C1",
+      "text": "Surgical risk may be acceptable given severe disability and failed conservative treatment.",
+      "confidence": 0.9,
+      "legal_rule": "",
+      "stance_to_claim": "support",
+      "claim_relation": {
+        "type": "none",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "C2",
+      "text": "Controlled diabetes and age do not automatically rule out surgery.",
+      "confidence": 0.9,
+      "legal_rule": "",
+      "stance_to_claim": "support",
+      "claim_relation": {
+        "type": "none",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    },
+    {
+      "id": "C3",
+      "text": "A difficult recovery may still be justified if the expected benefit is substantial.",
+      "confidence": 0.9,
+      "legal_rule": "",
+      "stance_to_claim": "support",
+      "claim_relation": {
+        "type": "none",
+        "confidence": 1,
+        "justification": "Specified in the worked example."
+      }
+    }
+  ],
+  "relations": [
+    {
+      "source": "B1",
+      "target": "A1",
+      "type": "attack",
+      "confidence": 1
+    },
+    {
+      "source": "B2",
+      "target": "A2",
+      "type": "attack",
+      "confidence": 1
+    },
+    {
+      "source": "B3",
+      "target": "A3",
+      "type": "attack",
+      "confidence": 1
+    },
+    {
+      "source": "C1",
+      "target": "A8",
+      "type": "attack",
+      "confidence": 1
+    },
+    {
+      "source": "C2",
+      "target": "A9",
+      "type": "attack",
+      "confidence": 1
+    },
+    {
+      "source": "C3",
+      "target": "A10",
+      "type": "attack",
+      "confidence": 1
+    }
+  ],
+  "n_raw_arguments": 16,
+  "extraction_model": "Author-specified worked example"
+}

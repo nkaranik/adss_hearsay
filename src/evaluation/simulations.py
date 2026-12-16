@@ -1,47 +1,13 @@
-
-"""
-Automated HITL contestability simulations for ADSS.
-
-Regimes:
-- Oracle-guided: uses gold label to estimate upper-bound correctability.
-- Confidence-guided: edits low-confidence arguments/relations without gold.
-
-Metrics:
-- DFR: Decision Flip Rate
-- CFR: Corrective Flip Rate
-- MEC: Minimal Edit Count
-- SSM: Score Shift Magnitude
-"""
+"""Canonical simulated contestability evaluation for converged ISBP graphs."""
 from __future__ import annotations
 
-from dataclasses import dataclass, asdict
-from pathlib import Path
-from typing import Any
 import csv
 import json
 import random
+from dataclasses import asdict, dataclass, field
+from pathlib import Path
 
-from src.data.models import Decision, RelationType
-from src.qbaf.solver import make_decision
-
-
-def _dec_value(d: Any) -> str:
-    return d.value if hasattr(d, "value") else str(d)
-
-
-def _label_from_sigma(sigma: float, cfg: dict) -> str:
-    return make_decision(sigma, cfg)[0]
-
-
-def _binary_label(label: str) -> str:
-    return "No" if label == "UNCERTAIN" else label
-
-
-def _is_correct(pred: Any) -> bool:
-    gold = getattr(pred, "gold_label", None)
-    if gold not in ("Yes", "No"):
-        return False
-    return _binary_label(_dec_value(pred.decision)) == gold
+from src.data.models import ADSSPrediction, Decision, RelationType, SolverStatus
 
 
 @dataclass
@@ -50,13 +16,16 @@ class SimulationDetail:
     regime: str
     original_decision: str
     new_decision: str
-    gold_label: str | None
+    gold_label: str
     original_sigma: float
     new_sigma: float
     flipped: bool
-    corrected: bool
+    corrective: bool
+    harmful: bool
+    neutral: bool
     edits_used: int
     score_shift: float
+    solver_status: str
 
 
 @dataclass
@@ -65,183 +34,80 @@ class ContestabilityMetrics:
     n_total: int
     decision_flip_rate: float
     corrective_flip_rate: float
+    harmful_flip_rate: float
+    neutral_intervention_rate: float
     minimal_edit_count: float
     score_shift_magnitude: float
-    details: list[SimulationDetail]
+    details: list[SimulationDetail] = field(default_factory=list)
 
 
-def _solve(graph: Any, solver: Any, cfg: dict, case_id: str) -> tuple[float, str]:
-    out = solver.solve(graph, case_id)
-    sigma = out.sigma_phi
-    return sigma, _label_from_sigma(sigma, cfg)
+def _forced(score: float, threshold: float) -> Decision:
+    return Decision.YES if score >= threshold else Decision.NO
 
 
-def _candidate_arg_ids(graph: Any) -> list[str]:
-    return [nid for nid, node in graph.nodes.items() if not getattr(node, "is_claim", False) and nid != "phi"]
-
-
-def _edge_to_phi_type(graph: Any, arg_id: str):
-    for e in graph.edges:
-        if e.source == arg_id and e.target == "phi":
-            return e.type
-    return None
-
-
-def _apply_oracle_edit(graph: Any, gold: str | None, edit_index: int) -> bool:
-    """Apply one greedy oracle edit. Returns True if an edit was applied."""
-    if gold not in ("Yes", "No"):
-        return False
-
-    want_support = gold == "Yes"
-    args = _candidate_arg_ids(graph)
-    if not args:
-        return False
-
-    # Pick the strongest counter-direction argument first.
-    scored = []
-    for aid in args:
-        node = graph.nodes[aid]
-        etype = _edge_to_phi_type(graph, aid)
-        tau = float(getattr(node, "tau", 0.5))
-        scored.append((tau, aid, etype))
-    scored.sort(reverse=True)
-
-    for _, aid, etype in scored:
-        if want_support and etype == RelationType.ATTACK:
-            for e in graph.edges:
-                if e.source == aid and e.target == "phi":
-                    e.type = RelationType.SUPPORT
-                    return True
-        if (not want_support) and etype == RelationType.SUPPORT:
-            for e in graph.edges:
-                if e.source == aid and e.target == "phi":
-                    e.type = RelationType.ATTACK
-                    return True
-
-    # If no relation flip is available, adjust tau in the desired direction.
-    aid = scored[edit_index % len(scored)][1]
-    node = graph.nodes[aid]
-    node.tau = 1.0 if want_support else 0.1
-    node.sigma = node.tau
+def _apply_oracle(graph, gold: str, edit_index: int) -> bool:
+    desired_support = gold == "Yes"
+    direct_edges = [edge for edge in graph.edges if edge.target == "phi"]
+    counter_edges = [edge for edge in direct_edges if (edge.type == RelationType.ATTACK) == desired_support]
+    if counter_edges:
+        counter_edges.sort(key=lambda edge: (-graph.nodes[edge.source].tau, edge.source))
+        edge = counter_edges[edit_index % len(counter_edges)]
+        edge.type = RelationType.SUPPORT if desired_support else RelationType.ATTACK
+        return True
+    candidates = sorted((node_id for node_id in graph.nodes if node_id != "phi"), key=lambda node_id: (-graph.nodes[node_id].tau, node_id))
+    if not candidates: return False
+    node = graph.nodes[candidates[edit_index % len(candidates)]]
+    node.tau = 1.0 if desired_support else 0.0; node.sigma = node.tau
     return True
 
 
-def _apply_confidence_edit(graph: Any, rng: random.Random) -> bool:
-    """Blindly target lowest-confidence edge/node."""
-    candidates = []
-    for e in graph.edges:
-        conf = float(getattr(e, "confidence", 1.0))
-        candidates.append((conf, "edge", e))
-    for aid in _candidate_arg_ids(graph):
-        node = graph.nodes[aid]
-        tau = float(getattr(node, "tau", 0.5))
-        candidates.append((abs(tau - 0.5), "node", node))
-    if not candidates:
-        return False
-    candidates.sort(key=lambda x: x[0])
-    _, kind, obj = candidates[0]
-    if kind == "edge":
-        obj.type = RelationType.ATTACK if obj.type == RelationType.SUPPORT else RelationType.SUPPORT
-    else:
-        # Move low-confidence argument away from indecision.
-        obj.tau = 0.1 if rng.random() < 0.5 else 1.0
-        obj.sigma = obj.tau
+def _apply_confidence(graph, rng: random.Random) -> bool:
+    candidates = [(edge.confidence, "edge", edge) for edge in graph.edges]
+    candidates += [(abs(graph.nodes[node_id].tau - .5), "node", graph.nodes[node_id]) for node_id in graph.nodes if node_id != "phi"]
+    if not candidates: return False
+    candidates.sort(key=lambda item: item[0]); _, kind, obj = candidates[0]
+    if kind == "edge": obj.type = RelationType.ATTACK if obj.type == RelationType.SUPPORT else RelationType.SUPPORT
+    else: obj.tau = 0.0 if rng.random() < .5 else 1.0; obj.sigma = obj.tau
     return True
 
 
-def simulate_one(pred: Any, solver: Any, cfg: dict, regime: str, max_edits: int = 3, seed: int = 42) -> SimulationDetail:
-    rng = random.Random(seed)
-    graph = pred.solver_output.graph.model_copy(deep=True)
-    original_sigma = float(pred.sigma_phi)
-    original_decision = _dec_value(pred.decision)
-    original_binary = _binary_label(original_decision)
-    gold = getattr(pred, "gold_label", None)
-
-    new_sigma = original_sigma
-    new_decision = original_decision
-    edits_used = 0
-
-    for i in range(max_edits):
-        if regime == "oracle":
-            applied = _apply_oracle_edit(graph, gold, i)
-        elif regime == "confidence":
-            applied = _apply_confidence_edit(graph, rng)
-        else:
-            raise ValueError(f"Unknown regime: {regime}")
-        if not applied:
-            break
-        edits_used += 1
-        new_sigma, new_decision = _solve(graph, solver, cfg, pred.case_id)
-        if _binary_label(new_decision) != original_binary:
-            break
-
-    new_binary = _binary_label(new_decision)
-    flipped = new_binary != original_binary
-    corrected = bool(gold in ("Yes", "No") and original_binary != gold and new_binary == gold)
-    return SimulationDetail(
-        case_id=pred.case_id,
-        regime=regime,
-        original_decision=original_decision,
-        new_decision=new_decision,
-        gold_label=gold,
-        original_sigma=original_sigma,
-        new_sigma=new_sigma,
-        flipped=flipped,
-        corrected=corrected,
-        edits_used=edits_used,
-        score_shift=abs(new_sigma - original_sigma),
-    )
+def simulate_one(prediction: ADSSPrediction, solver, cfg: dict, regime: str, max_edits: int, seed: int) -> SimulationDetail | None:
+    if prediction.operational_failure or prediction.solver_output is None or prediction.solver_output.solver_status != SolverStatus.CONVERGED or prediction.forced_binary_prediction is None or prediction.sigma_phi is None or prediction.gold_label not in {"Yes", "No"}: return None
+    threshold = float(cfg.get("qbaf", {}).get("decision_threshold", .5)); rng = random.Random(seed); graph = prediction.solver_output.graph.model_copy(deep=True)
+    original = prediction.forced_binary_prediction; new_decision = original; new_sigma = prediction.sigma_phi; edits = 0; status = SolverStatus.CONVERGED
+    for index in range(max_edits):
+        applied = _apply_oracle(graph, prediction.gold_label, index) if regime == "oracle" else _apply_confidence(graph, rng)
+        if not applied: break
+        edits += 1; output = solver.solve(graph, prediction.case_id); status = output.solver_status
+        if status != SolverStatus.CONVERGED or output.sigma_phi is None: break
+        new_sigma = output.sigma_phi; new_decision = _forced(new_sigma, threshold)
+        if new_decision != original: break
+    flipped = status == SolverStatus.CONVERGED and new_decision != original
+    originally_correct = original.value == prediction.gold_label; newly_correct = new_decision.value == prediction.gold_label
+    corrective = flipped and (not originally_correct) and newly_correct
+    harmful = flipped and originally_correct and (not newly_correct)
+    neutral = not corrective and not harmful
+    return SimulationDetail(prediction.case_id, regime, original.value, new_decision.value, prediction.gold_label, prediction.sigma_phi, new_sigma, flipped, corrective, harmful, neutral, edits, abs(new_sigma - prediction.sigma_phi), status.value)
 
 
-def run_contestability_simulation(
-    predictions: list[Any],
-    solver: Any,
-    cfg: dict,
-    regime: str,
-    max_edits: int = 3,
-    seed: int = 42,
-) -> ContestabilityMetrics:
-    details = []
-    for i, pred in enumerate(predictions):
-        if getattr(pred, "solver_output", None) is None:
-            continue
-        details.append(simulate_one(pred, solver, cfg, regime, max_edits, seed + i))
-
-    n = len(details)
-    if n == 0:
-        return ContestabilityMetrics(regime, 0, 0.0, 0.0, 0.0, 0.0, [])
-
-    flipped = [d for d in details if d.flipped]
-    corrected = [d for d in details if d.corrected]
+def run_contestability_simulation(predictions: list[ADSSPrediction], solver, cfg: dict, regime: str, max_edits: int = 3, seed: int = 42) -> ContestabilityMetrics:
+    details = [detail for index, prediction in enumerate(predictions) if (detail := simulate_one(prediction, solver, cfg, regime, max_edits, seed + index)) is not None]
+    n = len(details); flipped = [d for d in details if d.flipped]
     return ContestabilityMetrics(
-        regime=regime,
-        n_total=n,
-        decision_flip_rate=len(flipped) / n,
-        corrective_flip_rate=len(corrected) / n,
-        minimal_edit_count=sum(d.edits_used for d in flipped) / len(flipped) if flipped else 0.0,
-        score_shift_magnitude=sum(d.score_shift for d in details) / n,
-        details=details,
+        regime, n,
+        sum(d.flipped for d in details)/n if n else 0.0,
+        sum(d.corrective for d in details)/n if n else 0.0,
+        sum(d.harmful for d in details)/n if n else 0.0,
+        sum(d.neutral for d in details)/n if n else 0.0,
+        sum(d.edits_used for d in flipped)/len(flipped) if flipped else 0.0,
+        sum(d.score_shift for d in details)/n if n else 0.0,
+        details,
     )
 
 
-def write_contestability_report(results: list[ContestabilityMetrics], out_dir: str | Path) -> None:
-    out = Path(out_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "contestability_metrics.json").write_text(
-        json.dumps([asdict(r) for r in results], indent=2), encoding="utf-8"
-    )
-    with (out / "contestability_metrics.csv").open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=[
-            "regime", "n_total", "decision_flip_rate", "corrective_flip_rate",
-            "minimal_edit_count", "score_shift_magnitude",
-        ])
-        w.writeheader()
-        for r in results:
-            w.writerow({
-                "regime": r.regime,
-                "n_total": r.n_total,
-                "decision_flip_rate": r.decision_flip_rate,
-                "corrective_flip_rate": r.corrective_flip_rate,
-                "minimal_edit_count": r.minimal_edit_count,
-                "score_shift_magnitude": r.score_shift_magnitude,
-            })
+def write_contestability_report(results: list[ContestabilityMetrics], output_dir: str | Path) -> None:
+    output = Path(output_dir); output.mkdir(parents=True, exist_ok=True)
+    (output / "contestability_metrics.json").write_text(json.dumps([asdict(r) for r in results], indent=2), encoding="utf-8")
+    rows = [{k: v for k, v in asdict(result).items() if k != "details"} for result in results]
+    with (output / "contestability_metrics.csv").open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=rows[0].keys()); writer.writeheader(); writer.writerows(rows)

@@ -1,0 +1,17 @@
+{
+  "protocol_version": "2.0",
+  "selection_rule": "Two fixed, manually authored, class-balanced demonstrations per benchmark. Demonstrations are not selected from the evaluated test split.",
+  "ordering_rule": "Positive demonstration followed by negative demonstration.",
+  "hearsay": {
+    "demonstrations": [
+      {"source_id":"manual:hearsay:yes:01","source_task":"manual_hearsay_demo","source_split":"authored","decision_problem":"Is the statement described in this narrative hearsay under FRE 801(c)?","text":"A witness testifies that a friend said, 'The driver admitted he ran the red light.' The statement is offered to prove the driver ran the red light.","reasoning":"The statement was made out of court and is offered for its truth.","label":"Yes"},
+      {"source_id":"manual:hearsay:no:01","source_task":"manual_hearsay_demo","source_split":"authored","decision_problem":"Is the statement described in this narrative hearsay under FRE 801(c)?","text":"A witness testifies that a warning sign said 'Wet floor' to show the defendant had notice, not to prove the floor was wet.","reasoning":"The statement is offered for notice rather than for its truth.","label":"No"}
+    ]
+  },
+  "contract_nli": {
+    "demonstrations": [
+      {"source_id":"manual:contract_nli:yes:01","source_task":"manual_contract_nli_demo","source_split":"authored","decision_problem":"Does the contract context entail the target confidentiality statement?","text":"CONTRACT CONTEXT: The Recipient shall keep all Confidential Information secret and shall not disclose it to third parties. TARGET STATEMENT: The agreement requires the recipient to keep confidential information confidential.","reasoning":"The clause directly entails the target statement.","label":"Yes"},
+      {"source_id":"manual:contract_nli:no:01","source_task":"manual_contract_nli_demo","source_split":"authored","decision_problem":"Does the contract context entail the target confidentiality statement?","text":"CONTRACT CONTEXT: The agreement describes payment and delivery but contains no confidentiality obligation. TARGET STATEMENT: The agreement imposes a confidentiality obligation.","reasoning":"The target statement is not entailed by the contract text.","label":"No"}
+    ]
+  }
+}

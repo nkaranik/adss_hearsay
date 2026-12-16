@@ -1,0 +1,20 @@
+task,case_suffix,gold,forced,score,policy
+Hearsay,0010,No,Yes,0.9992,Yes
+Hearsay,0012,No,Yes,0.9995,Yes
+Hearsay,0017,No,Yes,0.6062,Yes
+Hearsay,0023,No,Yes,0.5524,Yes
+Hearsay,0052,Yes,No,0.0000,No
+Hearsay,0054,Yes,No,0.0585,No
+Hearsay,0075,Yes,No,0.0000,No
+Hearsay,0076,No,Yes,0.5200,UNCERTAIN
+Hearsay,0077,No,Yes,0.9975,Yes
+Hearsay,0078,No,Yes,0.9998,Yes
+Hearsay,0079,No,Yes,0.5981,Yes
+Hearsay,0084,Yes,No,0.0000,No
+Hearsay,0085,No,Yes,1.0000,Yes
+Hearsay,0086,No,Yes,0.9995,Yes
+Contract NLI,0008,Yes,No,0.4480,No
+Contract NLI,0010,Yes,No,0.0017,No
+Contract NLI,0027,Yes,No,0.0038,No
+Contract NLI,0049,No,Yes,0.9997,Yes
+Contract NLI,0062,No,Yes,1.0000,Yes

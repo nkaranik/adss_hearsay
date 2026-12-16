@@ -1,11 +1,11 @@
-system:
-  name: "ADSS-Hearsay"
-  version: "1.0.0"
+﻿system:
+  name: "ADSS-ISBP"
+  version: "2.0.0"
   log_level: "INFO"
-  artifact_dir: "artifacts/contract_nli_predictions"
+  artifact_dir: "artifacts/revision_isbp/predictions"
   seed: 42
 
-backend: "gemini"
+backend: "lmstudio"
 
 gemini:
   model: "gemini-2.5-flash"
@@ -15,12 +15,13 @@ gemini:
 lmstudio:
   base_url: "http://127.0.0.1:1234/v1"
   model: "qwen/qwen3.6-35b-a3b"
-  max_tokens: 12000
+  max_tokens: 20000
   temperature: 0.0
-  disable_thinking: true
+  disable_thinking: false
+  request_timeout: 3600
+  max_retries: 1
+  attempt_log_dir: null
 
-# Backward-compatible default dataset block.
-# Existing code that expects cfg["dataset"] will still work.
 dataset:
   source: "huggingface"
   hf_repo: "nguha/legalbench"
@@ -30,7 +31,6 @@ dataset:
   max_samples: null
   local_cache: "data/hearsay_cache.json"
 
-# New multi-benchmark configuration used by scripts/run_evaluation_suite.py.
 datasets:
   hearsay:
     source: "huggingface"
@@ -49,7 +49,7 @@ datasets:
     train_split: "train"
     test_split: "test"
     max_samples: null
-    local_cache: "data/contract_nli_confidentiality_cache.json"
+    local_cache: "data/contract_nli_confidentiality_cache_v2.json"
     decision_problem: "Does the CONTRACT CONTEXT logically entail the EXACT TARGET STATEMENT, with every material element matched and no missing limitation, exception, party-scope mismatch, information-type mismatch, purpose limitation, recipient-scope mismatch, or disclosure carve-out?"
 
 mining:
@@ -63,17 +63,27 @@ scoring:
   strength_max: 1.0
 
 qbaf:
-  solver: "df_quad"
-  max_iterations: 50
+  solver: "isbp"
+  max_iterations: 1000
   convergence_eps: 1.0e-6
   decision_threshold: 0.5
   uncertainty_band: [0.45, 0.55]
   phi_initial_strength: 0.5
+  graph_policy: "explicit_target"
+  direct_claim_relation_min_confidence: 0.5
+  extraction_schema_version: "explicit-target-v1"
+  legacy_artifact_policy: "reject_for_explicit_target"
 
 evaluation:
   bootstrap_samples: 1000
+  bootstrap_seed: 42
   confidence_level: 0.95
-  output_dir: "artifacts/evaluation_suite"
+  output_dir: "artifacts/revision_isbp/evaluation"
 
 baselines:
-  few_shot_examples: 3
+  few_shot_examples: 2
+  prompt_manifest_dir: "artifacts/revision_isbp/manifests"
+  max_tokens: 20000
+  max_reasoning_sentences: 3
+  require_exact_answer_marker: true
+

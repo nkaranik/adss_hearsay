@@ -1,0 +1,7 @@
+task,comparator,full_only_correct,comparator_only_correct,exact_p,holm_p
+Hearsay,Direct,3,1,0.6250,1.0000
+Hearsay,Two-shot,15,7,0.1338,0.5352
+Hearsay,Zero-shot,17,4,0.0072,0.0432
+Contract NLI,Direct,0,1,1.0000,1.0000
+Contract NLI,Two-shot,6,2,0.2891,0.8672
+Contract NLI,Zero-shot,10,2,0.0386,0.1929

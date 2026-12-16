@@ -1,0 +1,9 @@
+task,system,n,correct,accuracy_percent
+Hearsay,Full ADSS,91,78,85.71
+Hearsay,Direct,91,76,83.52
+Hearsay,Two-shot,91,71,78.02
+Hearsay,Zero-shot,91,65,71.43
+Contract NLI,Full ADSS,78,73,93.59
+Contract NLI,Direct,78,74,94.87
+Contract NLI,Two-shot,78,69,88.46
+Contract NLI,Zero-shot,78,65,83.33

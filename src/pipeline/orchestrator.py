@@ -1,87 +1,104 @@
-"""
-End-to-end ADSS pipeline orchestrator.
-
-This module coordinates:
-- LLM argument extraction + strength attribution
-- QBAF graph construction
-- symbolic solving
-- uncertainty handling
-- HITL interventions
-- baseline runners
-
-Important evaluation behavior:
-- run_case accepts an explicit decision_problem.
-- For LegalBench hearsay evaluation, scripts should pass the fixed FRE 801(c) phi.
-- For generic dashboard use, decision_problem may be omitted and the extractor may infer phi.
-"""
+"""End-to-end ADSS pipeline using ISBP and explicit failure semantics."""
 from __future__ import annotations
 
 import json
 import logging
+import re
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any
 
+from src.baselines.direct_strength_aggregation import direct_strength_aggregation
 from src.data.models import (
     ADSSPrediction,
     BaselinePrediction,
+    ClaimNode,
     Decision,
-    EscalationAction,
     ExtractionResult,
+    FailureType,
     HearsayExample,
     HITLIntervention,
+    PolicyOutput,
     QBAFEdge,
     RelationType,
+    SolverStatus,
     SolverType,
-    UncertaintyFlags,
 )
 from src.mining.extractor import ArgumentExtractor, _DEFAULT_DECISION
-from src.scoring.strength import StrengthAttributor
+from src.pipeline.policy import policy_from_solver_output
 from src.qbaf.graph import build_qbaf
-from src.qbaf.solver import get_solver, make_decision
+from src.qbaf.solver import get_solver
+from src.scoring.strength import StrengthAttributor
 import src.utils.llm_client as _llm
 
 logger = logging.getLogger(__name__)
-
 _GENERIC_FALLBACK_DECISION = "Infer the main yes/no decision from the case."
 
 
-def _uncertainty_flags(sigma_phi: float, cfg: dict, case_id: str) -> UncertaintyFlags:
-    low, high = cfg.get("qbaf", {}).get("uncertainty_band", [0.45, 0.55])
-    is_uncertain = low <= sigma_phi <= high
-    flags = UncertaintyFlags(
-        is_uncertain=is_uncertain,
-        sigma_phi=sigma_phi,
-        threshold_low=low,
-        threshold_high=high,
+def _solver_from_cfg(cfg: dict):
+    qbaf = cfg.get("qbaf", {})
+    return get_solver(
+        qbaf.get("solver", "isbp"),
+        tolerance=float(qbaf.get("convergence_eps", 1e-6)),
+        max_iterations=int(qbaf.get("max_iterations", 1000)),
     )
 
-    if is_uncertain:
-        flags.escalation_triggered = True
-        flags.escalation_actions = [
-            EscalationAction.RERUN_EXTRACTION,
-            EscalationAction.HUMAN_REVIEW,
-        ]
-        msg = (
-            f"[{case_id}] UNCERTAIN σ(φ)={sigma_phi:.4f} ∈ "
-            f"[{low},{high}]. Human review recommended."
-        )
-        flags.escalation_log.append(msg)
-        logger.warning(msg)
 
-    return flags
+def _failure_type_from_message(message: str, stage: str = "extraction") -> FailureType:
+    lowered = (message or "").lower()
+    if "timeout" in lowered or "timed out" in lowered:
+        return {
+            "extraction": FailureType.EXTRACTION_TIMEOUT,
+            "relation": FailureType.RELATION_TIMEOUT,
+            "strength": FailureType.STRENGTH_TIMEOUT,
+        }.get(stage, FailureType.OTHER_OPERATIONAL_FAILURE)
+    if "validation" in lowered:
+        return FailureType.SCHEMA_VALIDATION_ERROR
+    if "parse" in lowered or "json" in lowered or "truncated" in lowered:
+        return FailureType.PARSE_ERROR
+    return FailureType.OTHER_OPERATIONAL_FAILURE
+
+
+def _error_prediction(
+    example: HearsayExample,
+    error: Exception | str,
+    failure_type: FailureType | None = None,
+) -> ADSSPrediction:
+    message = str(error)
+    return ADSSPrediction(
+        case_id=example.case_id,
+        input_text=example.text,
+        gold_label=example.label,
+        extraction=ExtractionResult(
+            case_id=example.case_id,
+            input_text=example.text,
+            claim=ClaimNode(text=example.decision_question or ""),
+            parse_error=message,
+        ),
+        policy_output=PolicyOutput.ERROR,
+        operational_failure=True,
+        failure_type=failure_type or _failure_type_from_message(message),
+        failure_message=message,
+    )
 
 
 class ADSSPipeline:
-    """Generic ADSS pipeline — one LLM extraction call per case."""
-
     def __init__(self, cfg: dict):
         self.cfg = cfg
         self.extractor = ArgumentExtractor(cfg)
         self.attributor = StrengthAttributor(cfg)
-        self.solver = get_solver(cfg)
-        self.artifact_dir = Path(cfg.get("system", {}).get("artifact_dir", "artifacts"))
+        self.solver = _solver_from_cfg(cfg)
+        self.artifact_dir = Path(
+            cfg.get("system", {}).get(
+                "artifact_dir",
+                "artifacts/revision_isbp/predictions",
+            )
+        )
         self.artifact_dir.mkdir(parents=True, exist_ok=True)
-        logger.info(f"ADSSPipeline ready. Backend: {_llm.backend_label(cfg)}")
+        logger.info(
+            "ADSSPipeline ready. Backend: %s; solver=isbp",
+            _llm.backend_label(cfg),
+        )
 
     def run_case(
         self,
@@ -89,267 +106,361 @@ class ADSSPipeline:
         decision_problem: str | None = None,
         save_artifacts: bool = True,
     ) -> ADSSPrediction:
-        cid = example.case_id
+        decision_problem = (
+            decision_problem
+            or example.decision_question
+            or _DEFAULT_DECISION
+            or ""
+        ).strip() or _GENERIC_FALLBACK_DECISION
 
-        # Priority: explicit argument > example.decision_problem > module default > generic fallback.
-        from_example = getattr(example, "decision_problem", None)
-        decision_problem = (decision_problem or from_example or _DEFAULT_DECISION or "").strip()
-        if not decision_problem:
-            decision_problem = _GENERIC_FALLBACK_DECISION
-
-        logger.info(f"=== {cid} === (1 LLM call)")
-        logger.info(f"[{cid}] Pipeline decision problem: {decision_problem}")
-
-        extraction, prefilled_strengths = self.extractor.extract_combined(
-            case_id=cid,
+        extraction, prefilled = self.extractor.extract_combined(
+            case_id=example.case_id,
             narrative=example.text,
             decision_problem=decision_problem,
         )
-        logger.info(
-            f"  {len(extraction.arguments)} args extracted, "
-            f"{len(prefilled_strengths)} strengths."
+        if extraction.parse_error:
+            prediction = _error_prediction(
+                example,
+                extraction.parse_error,
+                _failure_type_from_message(extraction.parse_error),
+            )
+            prediction.extraction = extraction
+            if save_artifacts:
+                self._save(prediction)
+            return prediction
+
+        try:
+            strengths = self.attributor.score_all(extraction, prefilled)
+        except Exception as exc:
+            prediction = _error_prediction(
+                example,
+                exc,
+                _failure_type_from_message(str(exc), "strength"),
+            )
+            prediction.extraction = extraction
+            if save_artifacts:
+                self._save(prediction)
+            return prediction
+
+        qbaf = self.cfg.get("qbaf", {})
+        graph = build_qbaf(
+            extraction,
+            strengths,
+            float(qbaf.get("phi_initial_strength", 0.5)),
+            SolverType.ISBP,
+            graph_policy=str(qbaf.get("graph_policy", "explicit_target")),
+            direct_claim_relation_min_confidence=float(
+                qbaf.get("direct_claim_relation_min_confidence", 0.5)
+            ),
         )
-
-        strengths = self.attributor.score_all(extraction, prefilled_strengths)
-        solver_type = SolverType(self.cfg.get("qbaf", {}).get("solver", "df_quad"))
-        phi_tau = self.cfg.get("qbaf", {}).get("phi_initial_strength", 0.5)
-
-        graph = build_qbaf(extraction, strengths, phi_tau, solver_type)
-        solver_out = self.solver.solve(graph, cid)
-        sigma_phi = solver_out.sigma_phi
-        dec_str, _ = make_decision(sigma_phi, self.cfg)
-        uncertainty = _uncertainty_flags(sigma_phi, self.cfg, cid)
-
-        pred = ADSSPrediction(
-            case_id=cid,
+        solver_output = self.solver.solve(graph, example.case_id)
+        low, high = qbaf.get("uncertainty_band", [0.45, 0.55])
+        policy = policy_from_solver_output(
+            solver_output,
+            decision_threshold=float(qbaf.get("decision_threshold", 0.5)),
+            uncertainty_low=float(low),
+            uncertainty_high=float(high),
+        )
+        prediction = ADSSPrediction(
+            case_id=example.case_id,
             input_text=example.text,
+            phi_text=extraction.claim.text,
             gold_label=example.label,
             extraction=extraction,
             strengths=strengths,
-            solver_output=solver_out,
-            sigma_phi=sigma_phi,
-            decision=Decision(dec_str),
-            uncertainty=uncertainty,
+            solver_output=solver_output,
+            sigma_phi=policy.sigma_phi,
+            forced_binary_prediction=policy.forced_binary_prediction,
+            policy_output=policy.policy_output,
+            genuine_score_abstention=policy.genuine_score_abstention,
+            operational_failure=policy.operational_failure,
+            failure_type=policy.failure_type,
+            failure_message=solver_output.error_message,
+            uncertainty=policy.uncertainty,
         )
-
         if save_artifacts:
-            self._save(pred)
+            self._save(prediction)
+        return prediction
 
-        return pred
-
-    def run_batch(
-        self,
-        examples: list[HearsayExample],
-        decision_problem: str | None = None,
-        save_artifacts: bool = True,
-    ) -> list[ADSSPrediction]:
-        results: list[ADSSPrediction] = []
-        for ex in examples:
-            try:
-                results.append(
-                    self.run_case(
-                        ex,
-                        decision_problem=decision_problem,
-                        save_artifacts=save_artifacts,
-                    )
-                )
-            except Exception as e:
-                logger.error(f"[{ex.case_id}] Pipeline error: {e}")
-                results.append(
-                    ADSSPrediction(
-                        case_id=ex.case_id,
-                        input_text=ex.text,
-                        gold_label=ex.label,
-                        extraction=ExtractionResult(
-                            case_id=ex.case_id,
-                            input_text=ex.text,
-                            parse_error=str(e),
-                        ),
-                        sigma_phi=0.5,
-                        decision=Decision.UNCERTAIN,
-                    )
-                )
-        return results
-
-    def _save(self, pred: ADSSPrediction) -> None:
-        path = self.artifact_dir / f"{pred.case_id}_prediction.json"
-        path.write_text(pred.model_dump_json(indent=2), encoding="utf-8")
+    def _save(self, prediction: ADSSPrediction) -> None:
+        safe = re.sub(r"[^A-Za-z0-9_.-]+", "_", prediction.case_id)
+        (self.artifact_dir / f"{safe}_prediction.json").write_text(
+            prediction.model_dump_json(indent=2),
+            encoding="utf-8",
+        )
 
     def apply_hitl_intervention(
         self,
-        pred: ADSSPrediction,
+        prediction: ADSSPrediction,
         intervention: HITLIntervention,
     ) -> ADSSPrediction:
         intervention.timestamp = datetime.now(timezone.utc).isoformat()
-        pred.pre_hitl_decision = pred.pre_hitl_decision or pred.decision
+        if (
+            prediction.solver_output is None
+            or prediction.solver_output.solver_status != SolverStatus.CONVERGED
+        ):
+            return prediction
 
-        if pred.solver_output is None:
-            logger.warning("No solver output for HITL.")
-            return pred
+        prediction.pre_hitl_decision = (
+            prediction.pre_hitl_decision
+            or prediction.forced_binary_prediction
+        )
+        graph = prediction.solver_output.graph.model_copy(deep=True)
+        target = intervention.target_id
 
-        graph = pred.solver_output.graph.model_copy(deep=True)
-        itype = intervention.intervention_type
-        tid = intervention.target_id
-
-        if itype == "edit_tau":
-            if tid in graph.nodes:
-                intervention.old_value = graph.nodes[tid].tau
-                graph.nodes[tid].tau = max(0.1, min(1.0, float(intervention.new_value)))
-                graph.nodes[tid].sigma = graph.nodes[tid].tau
-
-        elif itype == "flip_edge":
-            src, tgt = (tid.split("→") + [""])[:2]
-            for edge in graph.edges:
-                if edge.source == src and edge.target == tgt:
-                    intervention.old_value = edge.type.value
-                    edge.type = (
-                        RelationType.ATTACK
-                        if edge.type == RelationType.SUPPORT
-                        else RelationType.SUPPORT
+        if intervention.intervention_type == "edit_tau" and target in graph.nodes:
+            intervention.old_value = graph.nodes[target].tau
+            graph.nodes[target].tau = max(
+                0.0,
+                min(1.0, float(intervention.new_value)),
+            )
+            graph.nodes[target].sigma = graph.nodes[target].tau
+        elif intervention.intervention_type in {"flip_edge", "delete_edge"}:
+            source, destination = (target.replace("β†’", "→").split("→") + [""])[:2]
+            if intervention.intervention_type == "flip_edge":
+                for edge in graph.edges:
+                    if edge.source == source and edge.target == destination:
+                        intervention.old_value = edge.type.value
+                        edge.type = (
+                            RelationType.ATTACK
+                            if edge.type == RelationType.SUPPORT
+                            else RelationType.SUPPORT
+                        )
+                        break
+            else:
+                graph.edges = [
+                    edge
+                    for edge in graph.edges
+                    if not (
+                        edge.source == source
+                        and edge.target == destination
                     )
-                    break
+                ]
+        elif intervention.intervention_type == "add_edge":
+            graph.edges.append(QBAFEdge(**dict(intervention.new_value)))
 
-        elif itype == "delete_edge":
-            src, tgt = (tid.split("→") + [""])[:2]
-            before = len(graph.edges)
-            graph.edges = [
-                e for e in graph.edges
-                if not (e.source == src and e.target == tgt)
-            ]
-            intervention.old_value = before - len(graph.edges)
-
-        elif itype == "add_edge":
-            try:
-                graph.edges.append(QBAFEdge(**dict(intervention.new_value)))
-            except Exception as e:
-                logger.error(f"HITL add_edge error: {e}")
-
-        new_out = self.solver.solve(graph, pred.case_id)
-        new_sig = new_out.sigma_phi
-        new_dec = Decision(make_decision(new_sig, self.cfg)[0])
-
-        intervention.recomputed_sigma_phi = new_sig
-        intervention.recomputed_decision = new_dec
-
-        pred.solver_output = new_out
-        pred.sigma_phi = new_sig
-        pred.decision = new_dec
-        pred.uncertainty = _uncertainty_flags(new_sig, self.cfg, pred.case_id)
-        pred.hitl_interventions.append(intervention)
-        return pred
+        output = self.solver.solve(graph, prediction.case_id)
+        qbaf = self.cfg.get("qbaf", {})
+        low, high = qbaf.get("uncertainty_band", [0.45, 0.55])
+        policy = policy_from_solver_output(
+            output,
+            decision_threshold=float(qbaf.get("decision_threshold", 0.5)),
+            uncertainty_low=float(low),
+            uncertainty_high=float(high),
+        )
+        intervention.recomputed_sigma_phi = policy.sigma_phi
+        intervention.recomputed_decision = policy.forced_binary_prediction
+        prediction.solver_output = output
+        prediction.sigma_phi = policy.sigma_phi
+        prediction.forced_binary_prediction = policy.forced_binary_prediction
+        prediction.policy_output = policy.policy_output
+        prediction.genuine_score_abstention = policy.genuine_score_abstention
+        prediction.operational_failure = policy.operational_failure
+        prediction.failure_type = policy.failure_type
+        prediction.uncertainty = policy.uncertainty
+        prediction.hitl_interventions.append(intervention)
+        return prediction
 
 
 class BaselineRunner:
-    def __init__(self, cfg: dict):
+    def __init__(
+        self,
+        cfg: dict,
+        few_shot_manifest: dict[str, Any] | None = None,
+    ):
         self.cfg = cfg
+        self.few_shot_manifest = few_shot_manifest or {}
 
     def _call(self, prompt: str) -> str:
-        """
-        Baseline LLM call.
-
-        LM Studio/Qwen reasoning models can consume many completion tokens before
-        producing the final answer. Therefore, do not force a small 1024-token cap.
-        With a 262144-token LM Studio context, we use a large budget with a small
-        safety buffer.
-        """
-        backend = self.cfg.get("backend", "gemini").lower()
-
-        if backend == "lmstudio":
-            configured = int(self.cfg.get("lmstudio", {}).get("max_tokens", 260000))
-            max_tokens = min(configured, 260000)
-        else:
-            max_tokens = min(int(self.cfg.get("gemini", {}).get("max_tokens", 4096)), 1024)
-
-        return _llm.call_llm(prompt, self.cfg, max_tokens=max_tokens)
+        baseline_cfg = self.cfg.get("baselines", {})
+        max_tokens = int(baseline_cfg.get("max_tokens", 16000))
+        return _llm.call_llm(
+            prompt,
+            self.cfg,
+            max_tokens=max_tokens,
+        )
 
     @staticmethod
-    def _extract_decision(text: str) -> Decision:
-        import re
-
-        m = re.search(r"Answer:\s*(Yes|No)\b", text, re.IGNORECASE)
-        if m:
-            return Decision.YES if m.group(1).lower() == "yes" else Decision.NO
-
-        low = text.lower()
-        if "answer: yes" in low:
-            return Decision.YES
-        if "answer: no" in low:
-            return Decision.NO
-        if "not hearsay" in low or "non-hearsay" in low or "no hearsay" in low:
-            return Decision.NO
-        if "hearsay" in low:
-            return Decision.YES
-        return Decision.NO
-
-    def run_cot(self, example: HearsayExample) -> BaselinePrediction:
-        tmpl = Path("prompts/cot_baseline.txt")
-        if tmpl.exists():
-            prompt = tmpl.read_text(encoding="utf-8").replace("{narrative}", example.text)
-        else:
-            prompt = (
-                "You are an expert in evidence law. Decide whether the statement "
-                "is HEARSAY under FRE 801(c). End with exactly 'Answer: Yes' or "
-                f"'Answer: No'.\n\nNarrative:\n{example.text}"
+    def extract_decision(text: str) -> Decision:
+        matches = re.findall(
+            r"(?im)^\s*Answer:\s*(Yes|No)\s*[.!]?\s*$",
+            text or "",
+        )
+        if not matches:
+            raise ValueError(
+                "Baseline response does not contain an explicit final "
+                "'Answer: Yes' or 'Answer: No' line."
             )
 
-        raw = self._call(prompt)
-        return BaselinePrediction(
-            case_id=example.case_id,
-            baseline_name="zero_shot_cot",
-            decision=self._extract_decision(raw),
-            raw_response=raw,
-            gold_label=example.label,
+        normalized = [match.lower() for match in matches]
+        if len(set(normalized)) > 1:
+            raise ValueError(
+                "Baseline response contains conflicting explicit Answer markers."
+            )
+
+        return Decision.YES if normalized[-1] == "yes" else Decision.NO
+
+    def _baseline_prediction(
+        self,
+        example: HearsayExample,
+        name: str,
+        prompt: str,
+    ) -> BaselinePrediction:
+        try:
+            raw = self._call(prompt)
+            decision = self.extract_decision(raw)
+            return BaselinePrediction(
+                case_id=example.case_id,
+                baseline_name=name,
+                forced_binary_prediction=decision,
+                policy_output=PolicyOutput(decision.value),
+                raw_response=raw,
+                gold_label=example.label,
+            )
+        except Exception as exc:
+            return BaselinePrediction(
+                case_id=example.case_id,
+                baseline_name=name,
+                policy_output=PolicyOutput.ERROR,
+                raw_response="",
+                gold_label=example.label,
+                operational_failure=True,
+                failure_type=_failure_type_from_message(str(exc)),
+                failure_message=str(exc),
+            )
+
+    def _reasoning_limit(self) -> int:
+        return int(
+            self.cfg.get("baselines", {}).get(
+                "max_reasoning_sentences",
+                3,
+            )
         )
 
-    def run_few_shot(self, example: HearsayExample) -> BaselinePrediction:
-        ex_path = Path("prompts/few_shot_examples.json")
-        shots = ""
-        if ex_path.exists():
-            n = self.cfg.get("baselines", {}).get("few_shot_examples", 3)
-            for ex in json.loads(ex_path.read_text(encoding="utf-8"))[:n]:
-                shots += (
-                    f"\nNarrative: {ex['narrative']}\n"
-                    f"Reasoning: {ex['reasoning']}\n---\n"
-                )
+    def run_cot(
+        self,
+        example: HearsayExample,
+        decision_problem: str,
+    ) -> BaselinePrediction:
+        prompt = (
+            f"case_id: {example.case_id}\n"
+            "system_name: zero_shot_cot\n"
+            "Solve the following binary decision problem.\n"
+            f"Use at most {self._reasoning_limit()} short reasoning sentences.\n"
+            "End with exactly one separate line containing either:\n"
+            "Answer: Yes\n"
+            "or:\n"
+            "Answer: No\n\n"
+            f"Decision problem: {decision_problem}\n\n"
+            f"Case:\n{example.text}\n\n"
+        )
+        return self._baseline_prediction(
+            example,
+            "zero_shot_cot",
+            prompt,
+        )
+
+    def run_few_shot(
+        self,
+        example: HearsayExample,
+        decision_problem: str,
+        benchmark: str,
+    ) -> BaselinePrediction:
+        demos = self.few_shot_manifest.get(benchmark, {}).get(
+            "demonstrations",
+            [],
+        )
+        if not demos:
+            return BaselinePrediction(
+                case_id=example.case_id,
+                baseline_name="few_shot_prompting",
+                policy_output=PolicyOutput.ERROR,
+                gold_label=example.label,
+                operational_failure=True,
+                failure_type=FailureType.SCHEMA_VALIDATION_ERROR,
+                failure_message=(
+                    f"No few-shot demonstrations configured for {benchmark}."
+                ),
+            )
+
+        blocks = [
+            (
+                f"Example {index}\n"
+                f"Decision problem: {demo['decision_problem']}\n"
+                f"Case:\n{demo['text']}\n"
+                f"Reasoning: {demo['reasoning']}\n"
+                f"Answer: {demo['label']}"
+            )
+            for index, demo in enumerate(demos, start=1)
+        ]
 
         prompt = (
-            "You are an expert in evidence law. Decide whether the statement is "
-            "HEARSAY under FRE 801(c). End with exactly 'Answer: Yes' or "
-            f"'Answer: No'.\n\n{shots}\nNarrative: {example.text}\n"
+            f"case_id: {example.case_id}\n"
+            "system_name: few_shot_prompting\n"
+            "Follow the demonstrations and solve the target case.\n"
+            f"Use at most {self._reasoning_limit()} short reasoning sentences.\n"
+            "End with exactly one separate line containing either:\n"
+            "Answer: Yes\n"
+            "or:\n"
+            "Answer: No\n\n"
+            + "\n\n".join(blocks)
+            + (
+                "\n\nTarget case\n"
+                f"Decision problem: {decision_problem}\n"
+                f"Case:\n{example.text}\n\n"
+            )
         )
-        raw = self._call(prompt)
-        return BaselinePrediction(
-            case_id=example.case_id,
-            baseline_name="few_shot",
-            decision=self._extract_decision(raw),
-            raw_response=raw,
-            gold_label=example.label,
+        return self._baseline_prediction(
+            example,
+            "few_shot_prompting",
+            prompt,
         )
 
-    def run_adss_no_symbolic(
+    def run_direct_strength(
         self,
-        extraction: ExtractionResult,
-        strengths: list,
-    ) -> tuple[float, Decision]:
-        from src.data.models import Stance
+        full_prediction: ADSSPrediction,
+    ) -> BaselinePrediction:
+        if full_prediction.operational_failure:
+            return BaselinePrediction(
+                case_id=full_prediction.case_id,
+                baseline_name="direct_strength_aggregation",
+                policy_output=PolicyOutput.ERROR,
+                gold_label=full_prediction.gold_label,
+                operational_failure=True,
+                failure_type=full_prediction.failure_type,
+                failure_message=full_prediction.failure_message,
+            )
 
-        if not strengths:
-            return 0.5, Decision.UNCERTAIN
-
-        arg_map = {a.id: a for a in extraction.arguments}
-        sup = [
-            s.tau for s in strengths
-            if arg_map.get(s.argument_id)
-            and arg_map[s.argument_id].stance_to_claim == Stance.SUPPORT
-        ]
-        att = [
-            s.tau for s in strengths
-            if arg_map.get(s.argument_id)
-            and arg_map[s.argument_id].stance_to_claim == Stance.ATTACK
-        ]
-
-        agg_s = sum(sup) / len(sup) if sup else 0.0
-        agg_a = sum(att) / len(att) if att else 0.0
-        sigma = agg_s / (agg_s + agg_a + 1e-8)
-        sigma = max(0.0, min(1.0, sigma))
-        return sigma, Decision(make_decision(sigma, self.cfg)[0])
+        output = direct_strength_aggregation(
+            full_prediction.extraction,
+            full_prediction.strengths,
+            phi_tau=float(
+                self.cfg.get("qbaf", {}).get(
+                    "phi_initial_strength",
+                    0.5,
+                )
+            ),
+            decision_threshold=float(
+                self.cfg.get("qbaf", {}).get(
+                    "decision_threshold",
+                    0.5,
+                )
+            ),
+            direct_claim_relation_min_confidence=float(
+                self.cfg.get("qbaf", {}).get(
+                    "direct_claim_relation_min_confidence",
+                    0.5,
+                )
+            ),
+        )
+        return BaselinePrediction(
+            case_id=full_prediction.case_id,
+            baseline_name="direct_strength_aggregation",
+            sigma_phi=output.sigma_phi,
+            forced_binary_prediction=output.forced_binary_prediction,
+            policy_output=PolicyOutput(
+                output.forced_binary_prediction.value
+            ),
+            raw_response=json.dumps(output.__dict__, default=str),
+            gold_label=full_prediction.gold_label,
+        )
